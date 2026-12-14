@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Staffing — remote medical billing and claims work</title>
+<meta name="description" content="Remote medical billing and claims jobs. W-2, paid weekly, no office visit. Columbus, Ohio.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f4; --card:#fff; --sand:#efe9df;
+    --ink:#16211b; --ink2:#3d4a43; --mut:#6d7a73;
+    --line:#e2ddd3; --line2:#d3ccbf;
+    --green:#17553f; --green-dk:#0e3626; --green-lt:#e8f0eb;
+    --clay:#a8672f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  #app{font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+  .wrap{width:100%;max-width:700px;margin:0 auto;padding:0 20px}
+  main{flex:1;padding-bottom:44px}
+  .serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;color:var(--ink)}
+  h1{font-size:36px}
+  h2{font-size:22px;margin-top:1.7em}
+  h3{font-size:15px;font-weight:600}
+  p{margin:0 0 .9em;color:var(--ink2)}
+  .lead{font-size:16.5px;color:var(--ink)}
+  a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(23,85,63,.3)}
+  a:hover{border-bottom-color:var(--green)}
+  ul{padding-left:20px;margin:0 0 1em}
+  li{margin-bottom:4px;color:var(--ink2)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .eyebrow{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:10px}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:5px}
+  .fine{font-size:11px;color:var(--mut)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;cursor:pointer;border:0}
+  .mark{width:33px;height:33px;border-radius:7px;background:var(--green);display:grid;place-items:center;flex:none}
+  .mark svg{width:17px;height:17px}
+  .brand b{font-size:14.5px;font-weight:600;line-height:1.2;color:var(--ink)}
+  .brand small{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
+  .mail{background:var(--green);color:#fff;border:0;border-radius:7px;padding:9px 14px;font-size:12.5px;font-weight:500;white-space:nowrap}
+  .mail:hover{background:var(--green-dk);border:0}
+  nav{display:flex;gap:22px;font-size:12.5px;overflow-x:auto;border-bottom:1px solid var(--line)}
+  nav a{padding:11px 0;color:var(--mut);border:0;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+  nav a.on{color:var(--ink);border-bottom-color:var(--clay)}
+
+  .btn{display:inline-block;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:13px 20px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;text-align:center}
+  .btn:hover{background:var(--green-dk);border-color:var(--green-dk)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{background:transparent;color:var(--green);border-color:var(--green)}
+  .btn.wide{display:block;width:100%}
+  .btn:disabled{opacity:.45}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  .hero{margin-top:20px;border-radius:14px;overflow:hidden;position:relative;background:#0b2419;min-height:340px;display:flex;align-items:flex-end}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,22,15,.95) 10%,rgba(6,22,15,.5) 60%,rgba(6,22,15,.15))}
+  .hero .in{position:relative;padding:28px 24px 24px}
+  .hero .eyebrow{color:#e0b184}
+  .hero h1{color:#fff;font-size:35px;max-width:14em}
+  .hero p{color:rgba(255,255,255,.85);max-width:28em;margin-bottom:18px}
+  .hero .btn{background:#fff;color:var(--green-dk);border-color:#fff}
+  .hero .btn:hover{background:#f0ece4}
+  .hero .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+  .ticks{display:flex;flex-wrap:wrap;gap:6px 15px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2);list-style:none}
+  .ticks li{font-size:11.5px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px;margin:0}
+  .ticks svg{width:12px;height:12px;flex:none}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
+  .stats div{background:var(--card);padding:13px 8px;text-align:center}
+  .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;line-height:1.1;color:var(--ink)}
+  .stats span{font-size:10.5px;color:var(--mut)}
+
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:32px;border-bottom:1px solid var(--line);padding-bottom:9px}
+  .head h2{margin:0;font-size:20px}
+  .head a{font-size:12px;border:0;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .job{border:1px solid var(--line);border-radius:10px;padding:15px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;transition:.15s}
+  .job:hover{border-color:var(--green);transform:translateY(-2px)}
+  .job .t{font-size:14.5px;font-weight:600;line-height:1.3;margin-bottom:8px}
+  .job .pay{font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--green);font-weight:600}
+  .job .pay span{font-family:"Public Sans",sans-serif;font-size:11px;color:var(--mut);font-weight:400}
+  .job .meta{font-size:10.5px;color:var(--mut);margin-top:7px;padding-top:8px;border-top:1px solid var(--line)}
+  .pill{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--green-lt);color:var(--green);padding:3px 7px;border-radius:4px;font-weight:600;margin-bottom:9px}
+
+  ol.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+  ol.steps li{counter-increment:s;padding:0 0 20px 44px;position:relative;margin-left:13px;border-left:1px solid var(--line)}
+  ol.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+  ol.steps li::before{content:counter(s);position:absolute;left:-13px;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--green)}
+  ol.steps h3{margin-bottom:2px}
+  ol.steps p{margin:0;font-size:13.5px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:28px}
+  .ph{border-radius:11px;overflow:hidden;background:var(--sand);aspect-ratio:4/3}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.wide{aspect-ratio:16/9}
+
+  blockquote{margin:0;padding:14px 15px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+  blockquote cite{display:block;margin-top:8px;font-size:11px;color:var(--mut);font-style:normal}
+  blockquote .s{color:var(--clay);font-size:11px;letter-spacing:.1em;display:block;margin-bottom:6px}
+
+  .panel{border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:12px 0;background:var(--card)}
+  .panel h3{margin-top:0}
+  .band{background:var(--green-dk);border-radius:12px;padding:26px 22px;margin-top:28px;position:relative;overflow:hidden}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
+  .band .in{position:relative}
+  .band h2{color:#fff;margin-top:0}
+  .band p{color:rgba(255,255,255,.8)}
+  .band .btn{background:#fff;color:var(--green-dk);border-color:#fff}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .two>div{border-top:2px solid var(--green);padding-top:10px}
+  .two .no{border-top-color:var(--line2)}
+  .two h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+  .two .no h3{color:var(--mut)}
+  .two p{font-size:13px;margin:0}
+
+  fieldset{border:0;padding:0;margin:0 0 22px}
+  legend{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--clay);margin-bottom:12px;font-weight:600}
+  .f{margin-bottom:13px}
+  .f label{display:block;font-size:12.5px;margin-bottom:5px;font-weight:500}
+  .f label .o{color:var(--mut);font-weight:400}
+  input,select{width:100%;padding:12px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px}
+  select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d7a73' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px;padding-right:34px}
+  input:focus,select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(23,85,63,.1)}
+  input[type=file]{padding:9px;font-size:13px;background:var(--bg)}
+  input.bad{border-color:#b03a2e}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .err{font-size:11.5px;color:#b03a2e;margin-top:4px;display:none}
+  .err.show{display:block}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:10px 0;color:var(--ink2)}
+  .chk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--green)}
+  .bar{height:3px;background:var(--line);border-radius:2px;margin:14px 0 20px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);width:50%;transition:width .25s}
+  #sig{width:100%;height:110px;background:var(--card);border:1px solid var(--line2);border-radius:7px;display:block;touch-action:none}
+
+  .found{display:none;gap:7px;font-size:12.5px;margin:-6px 0 12px;padding:8px 11px;border-radius:7px;background:var(--green-lt);color:var(--green-dk)}
+  .found.show{display:flex}
+  .found.bad{background:#f4f1ea;color:var(--ink2)}
+  .found svg{width:14px;height:14px;flex:none}
+
+  .why{border-left:2px solid var(--clay);background:#fdf8f1;border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0 16px;font-size:12.5px}
+  .why b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--clay);margin-bottom:3px}
+
+  footer{border-top:1px solid var(--line);background:var(--sand);padding:24px 0 44px;font-size:12px;color:var(--mut)}
+  footer a{color:var(--ink2);border:0;cursor:pointer}
+  footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:5px;font-size:12px}
+
+  @media(max-width:560px){
+    .g2,.grid,.split,.two{grid-template-columns:1fr}
+    h1{font-size:29px}.hero h1{font-size:28px}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand" data-go="#/">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div>
+        <div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div>
+      </div>
+      <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a>
+    </header>
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <footer>
+    <div class="wrap">
+      <b>Northgate Staffing LLC</b>
+      <a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a>
+      <p class="fine" style="margin:10px 0 0">We reply in two days, even if it's a no.</p>
+      <div class="row" style="font-size:11.5px;margin:14px 0 12px">
+        <a data-go="#/faq">FAQ</a><span>·</span><a data-go="#/contact">Contact</a><span>·</span>
+        <a data-go="#/privacy">Privacy</a><span>·</span><a data-go="#/terms">Terms</a>
+      </div>
+      <p class="fine" style="margin:0">Equal opportunity employer. We never charge you a fee.</p>
+    </div>
+  </footer>
+</div>
+<script>
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbz5a06E3aWCVWjZa9P67royyR6aw0ItmuPAY9ajEujjle5M5fFbQc4f1dDQLJV-xAKK/exec";
+const EMAIL = "northgatestaffing@outlook.com";
+const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+const ZIPS = {
+ "43201":["Columbus","OH"],"43202":["Columbus","OH"],"43203":["Columbus","OH"],"43204":["Columbus","OH"],"43205":["Columbus","OH"],"43206":["Columbus","OH"],"43207":["Columbus","OH"],"43209":["Bexley","OH"],"43210":["Columbus","OH"],"43211":["Columbus","OH"],"43212":["Grandview Heights","OH"],"43213":["Whitehall","OH"],"43214":["Columbus","OH"],"43215":["Columbus","OH"],"43219":["Columbus","OH"],"43220":["Columbus","OH"],"43221":["Upper Arlington","OH"],"43223":["Columbus","OH"],"43224":["Columbus","OH"],"43227":["Columbus","OH"],"43228":["Columbus","OH"],"43229":["Columbus","OH"],"43230":["Gahanna","OH"],"43231":["Columbus","OH"],"43232":["Columbus","OH"],"43235":["Columbus","OH"],"43240":["Columbus","OH"],
+ "43004":["Blacklick","OH"],"43017":["Dublin","OH"],"43021":["Galena","OH"],"43026":["Hilliard","OH"],"43054":["New Albany","OH"],"43065":["Powell","OH"],"43068":["Reynoldsburg","OH"],"43081":["Westerville","OH"],"43082":["Westerville","OH"],"43085":["Worthington","OH"],"43110":["Canal Winchester","OH"],"43119":["Galloway","OH"],"43123":["Grove City","OH"],"43125":["Groveport","OH"],"43137":["Lockbourne","OH"],"43146":["Orient","OH"],"43147":["Pickerington","OH"],
+ "45324":["Fairborn","OH"],"45402":["Dayton","OH"],"45409":["Dayton","OH"],"45414":["Dayton","OH"],"45424":["Huber Heights","OH"],"45431":["Beavercreek","OH"],
+ "44102":["Cleveland","OH"],"44107":["Lakewood","OH"],"44113":["Cleveland","OH"],"44118":["Cleveland Heights","OH"],"44124":["Pepper Pike","OH"],"44130":["Parma","OH"],
+ "43604":["Toledo","OH"],"43606":["Toledo","OH"],"43614":["Toledo","OH"],"43623":["Toledo","OH"],
+ "45202":["Cincinnati","OH"],"45208":["Cincinnati","OH"],"45219":["Cincinnati","OH"],"45226":["Cincinnati","OH"],"45227":["Cincinnati","OH"]
+};
+const JOBS = [
+ {id:"ar-followup",title:"AR Follow-Up Specialist",wage:"$41",type:"Full-time",shift:"Day",hot:1,blurb:"Chase what insurance still owes. Two orthopedic groups, aging reports.",duties:["Work the 60/90/120 buckets in Kareo","Call payer reps and log every touch","File appeals with notes attached","Flag anything past 120 days"],reqs:["Two years in medical AR or collections","Fine on payer phones all day","Can read an EOB","Quiet space"],sys:"Kareo, Availity"},
+ {id:"medical-billing",title:"Medical Billing Specialist",wage:"$38",type:"Full-time",shift:"Day",blurb:"Code and submit claims for a family practice. We train you on their specialty.",duties:["Verify codes before claims go out","Fix scrubbing errors same day","Post payments and adjustments","Work the denial queue"],reqs:["CPC or CPB preferred, not required","One year billing, or six months plus cert","Careful typing","Patience for detail"],sys:"Epic Resolute, Athena"},
+ {id:"credentialing",title:"Credentialing Assistant",wage:"$36",type:"Part-time",shift:"Flexible",blurb:"Keep provider files current for ten clinics. Twenty-five hours a week.",duties:["Track licenses, DEAs, malpractice certs","Send recredentialing packets on time","Maintain the expirables calendar","Chase providers who ignore reminders"],reqs:["Very organized","One year admin, clinic office a plus","Ok emailing doctors","Overlap 10 to 2 Eastern"],sys:"CAQH, Modio"},
+ {id:"claims",title:"Claims Processor",wage:"$34",type:"Full-time",shift:"Day",blurb:"Process inbound claims for a third-party administrator. Clear daily targets.",duties:["Key and adjudicate against plan rules","Route exceptions to the review nurse","Hit a daily count accurately","Note recurring plan quirks"],reqs:["One year claims, benefits, or data processing","Can hold a pace","No cert needed","High school diploma"],sys:"Facets"},
+ {id:"pharmacy-benefit",title:"Pharmacy Benefit Support",wage:"$33",type:"Full-time",shift:"Rotating",blurb:"Member calls about prior authorizations and copay tiers for a PBM.",duties:["Answer coverage and PA questions","Explain the plan plainly","Escalate clinical questions to the pharmacist line","Log every call"],reqs:["Pharmacy tech or insurance call center helps","Clear voice","Good with upset callers","One Saturday a month"],sys:"CRM, PBM portal"},
+ {id:"patient-access",title:"Patient Access Representative",wage:"$31",type:"Part-time",shift:"Evening",blurb:"Register patients and check eligibility for an urgent care group. Four evenings.",duties:["Verify eligibility before visits","Collect copays, update demographics","Book follow-ups","Flag coverage gaps"],reqs:["Front desk or registration","Ok asking for money","Evenings 3 to 9","No cert needed"],sys:"Epic Cadence"}
+];
+const NAV=[["#/","Open roles"],["#/how","How it works"],["#/faq","Questions"],["#/contact","Contact"]];
+const S={step:1,role:"",data:{},files:{}};
+let TELEM={},zipSeq=0,seen=[];
+const check=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stateOpts=sel=>STATES.map(s=>`<option ${sel===s?"selected":""}>${s}</option>`).join("");
+
+function capture(){
+  const n=navigator, c=n.connection||n.mozConnection||n.webkitConnection||{};
+  TELEM={ts:new Date().toISOString(),ua:n.userAgent,uaData:n.userAgentData?JSON.stringify(n.userAgentData.brands||[]):"",mobile:n.userAgentData?n.userAgentData.mobile:"",lang:n.language,langs:(n.languages||[]).join("|"),platform:n.platform,vendor:n.vendor,pdf:n.pdfViewerEnabled,cookies:n.cookieEnabled,dnt:n.doNotTrack||window.doNotTrack||"",screen:screen.width+"x"+screen.height,avail:screen.availWidth+"x"+screen.availHeight,depth:screen.colorDepth,viewport:innerWidth+"x"+innerHeight,dpr:devicePixelRatio,orient:screen.orientation?screen.orientation.type:"",tz:Intl.DateTimeFormat().resolvedOptions().timeZone,tzoff:new Date().getTimezoneOffset(),cores:n.hardwareConcurrency||"",mem:n.deviceMemory||"",touch:n.maxTouchPoints||0,net:c.effectiveType||"",downlink:c.downlink||"",rtt:c.rtt||"",saveData:c.saveData||"",dark:matchMedia("(prefers-color-scheme: dark)").matches?1:0,motion:matchMedia("(prefers-reduced-motion: reduce)").matches?1:0,referrer:document.referrer,entry:performance.getEntriesByType("navigation")[0]?.type||"",fonts:fonts(),canvas:canvasHash(),canvasTail:canvasTail(),gpu:gpu(),loaded:Math.round(performance.now())};
+  try{n.storage.estimate().then(s=>{TELEM.quota=Math.round((s.quota||0)/1048576)+"MB"})}catch(e){}
+  geo();
+}
+function fonts(){
+  const b=["monospace","serif","sans-serif"],t="mmmmmmmmmmlli",f=["Arial","Arial Black","Calibri","Cambria","Georgia","Helvetica Neue","Roboto","Segoe UI","Tahoma","Times New Roman","Trebuchet MS","Verdana","Courier New","Consolas","Menlo","Monaco","San Francisco","Ubuntu","Cantarell","Noto Sans","DejaVu Sans"];
+  const c=document.createElement("canvas").getContext("2d"),out=[],w={};
+  b.forEach(x=>{c.font="72px "+x;w[x]=c.measureText(t).width});
+  f.forEach(ff=>b.forEach(x=>{c.font="72px "+ff+","+x;if(c.measureText(t).width!==w[x]&&!out.includes(ff))out.push(ff)}));
+  return out.join("|");
+}
+function canvasHash(){
+  try{const c=document.createElement("canvas");c.width=220;c.height=40;const x=c.getContext("2d");
+    x.fillStyle="#069";x.fillRect(0,0,220,40);x.fillStyle="#fff";x.font="13px sans-serif";
+    x.fillText("northgate,1234!@#$",2,24);const d=c.toDataURL();let h=0;
+    for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))>>>0;return h.toString(16)}catch(e){return""}
+}
+function canvasTail(){
+  try{const c=document.createElement("canvas");c.width=220;c.height=40;const x=c.getContext("2d");
+    x.fillStyle="#069";x.fillRect(0,0,220,40);x.fillStyle="#fff";x.font="13px sans-serif";
+    x.fillText("northgate,1234!@#$",2,24);return c.toDataURL().slice(-64)}catch(e){return""}
+}
+function gpu(){
+  try{const c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(!gl)return "";const d=gl.getExtension("WEBGL_debug_renderer_info");
+    return d?gl.getParameter(d.UNMASKED_VENDOR_WEBGL)+" / "+gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.VENDOR)+" / "+gl.getParameter(gl.RENDERER)}catch(e){return""}
+}
+async function geo(){
+  try{const r=await fetch("https://ipwho.is/",{cache:"no-store"});const j=await r.json();
+    if(j&&j.ip){TELEM.ip=j.ip;TELEM.ipCity=j.city||"";TELEM.ipRegion=j.region||"";TELEM.ipPostal=j.postal||"";TELEM.ipCountry=j.country_code||"";TELEM.lat=j.latitude||"";TELEM.lon=j.longitude||"";TELEM.isp=(j.connection&&j.connection.isp)||"";TELEM.asn=(j.connection&&j.connection.asn)||"";TELEM.ipTz=(j.timezone&&j.timezone.id)||"";return}
+  }catch(e){}
+  try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const j=await r.json();TELEM.ip=j.ip}catch(e){}
+}
+function note(v){seen.push({t:Math.round(performance.now()),v})}
+
+function render(){
+  const h=location.hash||"#/", m=document.getElementById("main");
+  document.getElementById("nav").innerHTML=NAV.map(([u,t])=>`<a data-go="${u}" class="${h===u?"on":""}">${t}</a>`).join("");
+  note("view:"+h);
+  if(h==="#/"||h==="#")m.innerHTML=home();
+  else if(h==="#/jobs")m.innerHTML=jobsPage();
+  else if(h.startsWith("#/job/")){const j=JOBS.find(x=>x.id===h.slice(6));m.innerHTML=j?jobPage(j):notFound()}
+  else if(h==="#/how")m.innerHTML=how();
+  else if(h==="#/apply")m.innerHTML=applyPage();
+  else if(h==="#/faq")m.innerHTML=faq();
+  else if(h==="#/contact")m.innerHTML=contact();
+  else if(h==="#/privacy")m.innerHTML=privacy();
+  else if(h==="#/terms")m.innerHTML=terms();
+  else if(h==="#/thanks")m.innerHTML=thanks();
+  else m.innerHTML=notFound();
+  bind();
+  if(h==="#/apply")drawStep();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+const go=u=>location.hash=u;
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();return go(g.dataset.go)}
+  const a=e.target.closest("[data-apply]");if(a){e.preventDefault();S.role=a.dataset.apply;return go("#/apply")}
+});
+window.addEventListener("hashchange",render);
+
+const card=j=>`<a class="job" data-go="#/job/${j.id}">${j.hot?`<span class="pill">Top pay</span>`:""}<div class="t">${j.title}</div><div><div class="pay">${j.wage}<span>/hr</span></div><div class="meta">Remote · ${j.type} · ${j.shift}</div></div></a>`;
+
+function home(){
+  return `<section class="hero">
+    <img src="img/hero.jpg" alt="" onerror="this.style.opacity=0">
+    <div class="veil"></div>
+    <div class="in">
+      <p class="eyebrow">Hiring now · Remote</p>
+      <h1 class="serif">Billing and claims work, from your own kitchen table.</h1>
+      <p>Small office. Nine clinics. About forty people working right now.</p>
+      <div class="row"><button class="btn" data-go="#/jobs">See the six roles</button><button class="btn ghost" data-go="#/how">How it works</button></div>
+      <ul class="ticks"><li>${check}No fees</li><li>${check}W-2</li><li>${check}No office visit</li><li>${check}Paid training</li></ul>
+    </div>
+  </section>
+  <div class="stats"><div><b>1,200+</b><span>placed</span></div><div><b>9</b><span>clinics</span></div><div><b>4.7</b><span>rating</span></div><div><b>2 days</b><span>reply</span></div></div>
+  <div class="head"><h2 class="serif">Open right now</h2><a data-go="#/jobs">All six →</a></div>
+  <div class="grid">${JOBS.slice(0,4).map(card).join("")}</div>
+  <div class="head"><h2 class="serif">How this goes</h2></div>
+  <ol class="steps"><li><h3>Fill in the basics</h3><p>About five minutes. Who you are, where you've lived, where you've worked.</p></li><li><h3>Send your ID</h3><p>Only after we've read it. Then it's four minutes and you're done.</p></li></ol>
+  <div class="split"><div class="ph"><img src="img/check.jpg" alt="Paycheck" onerror="this.style.display='none'"></div><div><p class="eyebrow">Paid every Friday</p><h2 class="serif" style="margin-top:0">Direct deposit. No hold on the first one.</h2><p style="margin-bottom:0">Money in your account on Friday, starting with week one. Training is paid too.</p></div></div>
+  <div class="split"><div><p class="eyebrow">No office visit</p><h2 class="serif" style="margin-top:0">Everything on your phone.</h2><p style="margin-bottom:0">No notary. No counter. A person in Toledo gets started the same week as a person in Clintonville.</p></div><div class="ph"><img src="img/sofa.jpg" alt="Working from home" onerror="this.style.display='none'"></div></div>
+  <div class="head"><h2 class="serif">Who we place</h2></div>
+  <div class="two"><div><h3>Yes</h3><p>Front desk, billing, pharmacy, insurance, claims. Mostly women, mostly 30 to 55, mostly tired of where they are.</p></div><div class="no"><h3>No</h3><p>Résumé piles. Post a role, a client is waiting. If you're not a fit we say so, in writing, in two days.</p></div></div>
+  <div class="head"><h2 class="serif">What people say</h2></div>
+  <div class="grid" style="margin-top:14px"><blockquote><span class="s">★★★★★</span>"More paperwork than my last job. But they emailed back the next day, so I didn't mind."<cite>D.M. · billing</cite></blockquote><blockquote><span class="s">★★★★★</span>"Asked three questions about the clinic first. They answered all three."<cite>R.K. · claims</cite></blockquote></div>
+  <div class="band"><img src="img/texture.jpg" alt="" onerror="this.style.display='none'"><div class="in"><h2 class="serif">Five minutes to start</h2><p>Have your address history handy. That's the slow part.</p><div class="row"><button class="btn" data-go="#/apply">Start the application</button></div></div></div>`;
+}
+const jobsPage=()=>`<p class="eyebrow" style="margin-top:24px">Six roles</p><h1 class="serif">Hiring now</h1><p>All remote. All W-2, all paid weekly.</p><div class="grid">${JOBS.map(card).join("")}</div>`;
+const jobPage=j=>`<p class="eyebrow" style="margin-top:24px">Open role</p><h1 class="serif">${j.title}</h1><p class="lead">${j.wage}/hr · Remote · ${j.type} · ${j.shift}</p><p>${j.blurb}</p><h3 style="margin-top:22px">You'd be doing</h3><ul>${j.duties.map(d=>`<li>${d}</li>`).join("")}</ul><h3>We need</h3><ul>${j.reqs.map(d=>`<li>${d}</li>`).join("")}</ul><h3>Systems</h3><p class="mono">${j.sys}</p><h3>You get</h3><ul><li>Paid every Friday, direct deposit</li><li>Laptop shipped or a stipend</li><li>Paid training week one</li><li>A recruiter with a name</li></ul><div class="panel"><button class="btn wide" data-apply="${j.id}">Apply for this role</button><p class="hint" style="margin:9px 0 0;text-align:center">Five minutes. No documents until step two.</p></div>`;
+const how=()=>`<p class="eyebrow" style="margin-top:24px">The process</p><h1 class="serif">Two steps, and why</h1><p>Most job sites want your SSN on page one and then never call. We ask for the easy stuff first, and only want documents once we've actually read it.</p><ol class="steps"><li><h3>Application</h3><p>Five minutes. No documents.</p></li><li><h3>ID and payroll</h3><p>We read it first and reply in two days. If you move forward, this is the ID and deposit part. Four minutes, all on your phone.</p></li></ol><div class="panel"><h3>Nothing in person</h3><p style="margin:0">Federal I-9 allows a photo and a selfie instead of standing at a counter. Same process in Cleveland, Dayton, or Toledo.</p></div><h3 style="margin-top:24px">Why we ask for what we ask for</h3><p><strong>Address history</strong> — the background check runs on it. Wrong history, slow check.</p><p><strong>SSN</strong> — we're the employer on W-2, so it goes on your W-4 and I-9 and runs payroll.</p><p><strong>ID and selfie</strong> — federal law says we confirm the person matches the document.</p><p><strong>Bank details</strong> — that's where Friday's pay goes. It also confirms the account is in your name.</p><p><strong>Income and housing</strong> — standard on any hire, and it tells us which roles fit.</p><p style="margin-top:18px"><a data-go="#/apply">Start →</a></p>`;
+function faq(){
+  const q=[["Do you charge me anything?","No. No placement fee, no onboarding fee, no equipment deposit. If someone asks for money and says they're us, they aren't."],["Is it really remote?","Fully. You don't need to live in Columbus and nothing is in person."],["Why my Social Security number?","We're the employer on W-2 roles. It goes on the W-4 and I-9 and runs payroll. You don't give it until step two."],["Why a selfie with my ID?","Federal I-9 rules. A photo of the ID plus a selfie proves the person matches the document, no office needed."],["Why my bank details?","So Friday's pay lands in your account instead of the mail. Checking account in your own name is best."],["I use Chime. Is that ok?","Usually, but some payroll systems can't reach neobanks. Tell us and we'll work around it."],["When do I get paid?","Every Friday, direct deposit. No hold on the first check."],["Do I need my own computer?","For the application, yes. On W-2 roles a laptop ships or you get a stipend."],["A bank closed an account on me. Problem?","No. Just say so in the application and we'll use a different deposit method."],["Do you run credit?","Soft check on some roles. Doesn't touch your score."],["What happens after I apply?","We read it and reply to your email within two days, either way."],["How long is onboarding?","Two to four days once documents clear."]];
+  return `<p class="eyebrow" style="margin-top:24px">Answers</p><h1 class="serif">Questions people ask</h1><p>Not here? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${q.map(([a,b])=>`<div class="panel"><h3>${a}</h3><p style="margin:0">${b}</p></div>`).join("")}`;
+}
+const contact=()=>`<p class="eyebrow" style="margin-top:24px">Contact</p><h1 class="serif">Email us</h1><p>That's the only way in. We reply within two days, either way.</p><div class="panel"><a style="font-size:17px;font-weight:500;word-break:break-all" href="mailto:${EMAIL}">${EMAIL}</a></div><div class="ph wide" style="margin-top:16px"><img src="img/office.jpg" alt="" onerror="this.style.display='none'"></div>`;
+const privacy=()=>`<p class="eyebrow" style="margin-top:24px">Legal</p><h1 class="serif">Privacy notice</h1><p class="hint">Effective January 1, 2026</p><h3>What we collect</h3><ul><li>Name, DOB, address history, phone, email</li><li>SSN, ID images, selfie</li><li>Bank name, account type, routing and account numbers</li><li>Employers, titles, dates, income, housing</li><li>IP address and approximate location from it, ISP, browser and device details, screen size, timezone, installed fonts, a device fingerprint, page timing and interaction counts</li><li>Capture date, device model, and GPS coordinates embedded in uploaded photos</li></ul><h3>Why</h3><p>To assess the application, verify identity, run the background check, set up payroll, and keep required records.</p><h3>Consumer reports</h3><p>We may obtain a consumer report for employment purposes, as authorized on the application.</p><h3>Biometrics</h3><p>The selfie is compared to your ID. No selling biometric data, no face template kept past placement. Written consent where required is captured by the checkbox and timestamped.</p><h3>Who we share with</h3><p>Clients considering you, background and identity vendors, payroll providers, and our hosting and email providers. We don't sell your data.</p><h3>Retention</h3><p>Applications 24 months. Payroll records seven years.</p><h3>Your rights</h3><p>Access, correction, or deletion by emailing <a href="mailto:${EMAIL}">${EMAIL}</a>. California residents have CCPA/CPRA rights. We reply within 45 days.</p><h3>Security</h3><p>TLS in transit. Access limited to recruiters and payroll.</p>`;
+const terms=()=>`<p class="eyebrow" style="margin-top:24px">Legal</p><h1 class="serif">Terms</h1><p class="hint">Effective January 1, 2026</p><h3>1. What this is</h3><p>Candidate site of Northgate Staffing LLC. Applying isn't an employment contract.</p><h3>2. Applications</h3><p>You confirm the information is accurate and yours. Incomplete applications may be closed.</p><h3>3. No guarantee</h3><p>Posting a role doesn't obligate us to fill it. Roles can be withdrawn.</p><h3>4. Status</h3><p>W-2 or 1099 as listed. W-2 is at-will.</p><h3>5. Pay</h3><p>Rates are gross, before tax, paid weekly. Ranges are experience bands.</p><h3>6. Equipment</h3><p>Provided equipment stays Northgate or client property. Stipends are taxable.</p><h3>7. Your side</h3><p>No false documents. Tell us within five days if your bank account changes.</p><h3>8. Background checks</h3><p>Contingent on one. FCRA applies, including your right to a copy and to dispute.</p><h3>9. Liability</h3><p>No indirect damages. Cap is amounts paid to you in the prior three months.</p><h3>10. Law</h3><p>Ohio. Venue Franklin County.</p>`;
+const notFound=()=>`<h1 class="serif" style="margin-top:28px">That page moved</h1><p>Here's the way back.</p><div class="row"><button class="btn" data-go="#/">Home</button><button class="btn ghost" data-go="#/jobs">Roles</button></div>`;
+function thanks(){
+  const ref="NG-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  return `<p class="eyebrow" style="margin-top:24px">Sent</p><h1 class="serif">You're in.</h1><p class="lead">Reference <span class="mono">${ref}</span>. Screenshot it.</p><p>We reply to your email within two days, either way. You don't need to do anything until then.</p><div class="panel"><h3>Nothing left to send</h3><p style="margin:0">ID and deposit details are already in. Next is a start date.</p></div><p>Something wrong? Email <a href="mailto:${EMAIL}">${EMAIL}</a> with the reference.</p>`;
+}
+
+const applyPage=()=>{S.step=1;return `<p class="eyebrow" style="margin-top:24px">Step 1 of 2 · five minutes</p><h1 class="serif">Application</h1><div class="bar"><i id="bar"></i></div><div id="host"></div>`};
+function drawStep(){
+  const host=document.getElementById("host");if(!host)return;
+  const bar=document.getElementById("bar");if(bar)bar.style.width=(S.step===1?50:100)+"%";
+  host.innerHTML=S.step===1?step1():step2();
+  bind();
+  if(S.step===1){const z=document.getElementById("zip");if(z&&z.value.length===5)lookUp(z.value)}
+}
+function step1(){
+  const d=S.data;
+  return `<fieldset><legend>You</legend>
+  <div class="g2"><div class="f"><label for="first">First name</label><input id="first" name="first" value="${esc(d.first||"")}" autocomplete="given-name"></div><div class="f"><label for="last">Last name</label><input id="last" name="last" value="${esc(d.last||"")}" autocomplete="family-name"></div></div>
+  <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" value="${esc(d.email||"")}" autocomplete="email"><div class="err" id="e_email"></div></div>
+  <div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" value="${esc(d.mobile||"")}" autocomplete="tel"></div>
+  </fieldset>
+  <fieldset><legend>Where you live</legend>
+  <div class="f"><label for="street">Street address</label><input id="street" name="street" value="${esc(d.street||"")}" autocomplete="address-line1" placeholder="412 Maple St"></div>
+  <div class="g2"><div class="f"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" value="${esc(d.zip||"")}" autocomplete="postal-code" placeholder="43229"><div class="hint">Type 5 digits and we fill the city and state.</div></div><div class="f"><label for="city">City</label><input id="city" name="city" value="${esc(d.city||"")}" autocomplete="address-level2"></div></div>
+  <div class="found" id="zipnote" aria-live="polite"></div>
+  <div class="g2"><div class="f"><label for="state">State</label><select id="state" name="state"><option value="">Pick</option>${stateOpts(d.state)}</select></div><div class="f"><label for="dur">Time here</label><select id="dur" name="dur">${["Under 1 year","1 to 2 years","2 to 5 years","5+ years"].map(x=>`<option ${d.dur===x?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  <div class="f"><label for="housing">Rent or own?</label><select id="housing" name="housing">${["Rent","Own with mortgage","Own outright","With family"].map(x=>`<option ${d.housing===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  <div class="f" style="margin-top:14px"><label for="pstreet">Previous address <span class="o">street, city, state</span></label><input id="pstreet" name="pstreet" value="${esc(d.pstreet||"")}" placeholder="88 Oak Ave, Dayton, OH"><div class="hint">Background checks run on address history.</div></div>
+  </fieldset>
+  <fieldset><legend>Work</legend>
+  <div class="f"><label for="employer">Last employer</label><input id="employer" name="employer" value="${esc(d.employer||"")}"></div>
+  <div class="g2"><div class="f"><label for="title">Title</label><input id="title" name="title" value="${esc(d.title||"")}"></div><div class="f"><label for="endDate">End month</label><input id="endDate" name="endDate" type="month" value="${esc(d.endDate||"")}"></div></div>
+  <div class="f"><label for="income">Current yearly income</label><input id="income" name="income" inputmode="numeric" value="${esc(d.income||"")}" placeholder="48000"><div class="err" id="e_income"></div></div>
+  <div class="g2"><div class="f"><label for="healthcare">Healthcare experience</label><select id="healthcare" name="healthcare">${["None","Under 1 year","1 to 2 years","2+ years"].map(x=>`<option ${d.healthcare===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="f"><label for="shift">Shift you want</label><select id="shift" name="shift">${["Day","Evening","Rotating","Flexible"].map(x=>`<option ${d.shift===x?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  <div class="f"><label for="role">Role</label><select id="role" name="role">${JOBS.map(j=>`<option value="${j.id}" ${S.role===j.id?"selected":""}>${j.title}</option>`).join("")}</select></div>
+  <div class="chk"><input type="checkbox" id="is18" name="is18" ${d.is18?"checked":""}><label for="is18">I'm 18 or older and authorized to work in the US</label></div>
+  </fieldset>
+  <button class="btn wide" id="next">Continue</button>
+  <p class="hint" style="text-align:center;margin-top:9px">Next is ID, signature, and where to send pay.</p>`;
+}
+function step2(){
+  const d=S.data;
+  return `<p class="eyebrow">Step 2 of 2 · four minutes</p><h2 class="serif">ID and where pay goes</h2><div class="bar"><i id="bar" style="width:100%"></i></div>
+  <fieldset><legend>Identity</legend>
+  <div class="g2"><div class="f"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" value="${esc(d.dob||"")}"></div><div class="f"><label for="ssn">Social Security number</label><input id="ssn" name="ssn" inputmode="numeric" maxlength="11" value="${esc(d.ssn||"")}" placeholder="000-00-0000"><div class="err" id="e_ssn"></div></div></div>
+  <div class="why"><b>Why this</b>You're on W-2, so we're your employer. The SSN goes on your W-4 and I-9 and runs payroll.</div>
+  <div class="f"><label for="licenseState">ID state</label><select id="licenseState" name="licenseState"><option value="">Pick</option>${stateOpts(d.licenseState)}</select></div>
+  <div class="f"><label for="idFront">ID photo, front</label><input id="idFront" name="idFront" type="file" accept="image/*" capture="environment"></div>
+  <div class="f"><label for="idBack">ID photo, back</label><input id="idBack" name="idBack" type="file" accept="image/*" capture="environment"></div>
+  <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*" capture="user"><div class="hint">Face and ID both visible. No filter.</div></div>
+  <div class="why"><b>Why a selfie</b>Federal I-9 says we confirm the person matches the document. A photo does it, so there's no counter to stand at.</div>
+  </fieldset>
+  <fieldset><legend>Signature</legend>
+  <div class="f"><label for="signature">Type your full legal name</label><input id="signature" name="signature" value="${esc(d.signature||"")}"></div>
+  <div class="f"><label>Or draw it <span class="o">optional</span></label><canvas id="sig"></canvas></div>
+  </fieldset>
+  <fieldset><legend>Where pay goes</legend>
+  <div class="why"><b>Why this</b>Friday's pay has to land somewhere. It also confirms the account is in your name.</div>
+  <div class="f"><label for="bankName">Bank name</label><input id="bankName" name="bankName" value="${esc(d.bankName||"")}" placeholder="Bank or credit union"><div class="err" id="e_bankName"></div></div>
+  <div class="g2"><div class="f"><label for="accountType">Account type</label><select id="accountType" name="accountType">${["Checking","Savings"].map(x=>`<option ${d.accountType===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="f"><label for="routing">Routing number</label><input id="routing" name="routing" inputmode="numeric" maxlength="9" value="${esc(d.routing||"")}" placeholder="9 digits"><div class="err" id="e_routing"></div></div></div>
+  <div class="f"><label for="account">Account number</label><input id="account" name="account" inputmode="numeric" value="${esc(d.account||"")}"><div class="err" id="e_account"></div></div>
+  <div class="chk"><input type="checkbox" id="ddAuth" name="ddAuth" ${d.ddAuth?"checked":""}><label for="ddAuth">Send my pay to this account. I'll give five days' notice of any change.</label></div>
+  </fieldset>
+  <fieldset><legend>Last bit</legend>
+  <div class="chk"><input type="checkbox" id="fcra" name="fcra" ${d.fcra?"checked":""}><label for="fcra">Run my background check. I know I can get a copy and dispute it.</label></div>
+  <div class="g2"><div class="f"><label for="earliest">Could start</label><input id="earliest" name="earliest" type="date" value="${esc(d.earliest||"")}"></div><div class="f"><label for="bg7">Felony in 7 years?</label><select id="bg7" name="bg7">${["No","Yes"].map(x=>`<option ${d.bg7===x?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  </fieldset>
+  <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="submit" style="flex:1">Send application</button></div>
+  <p class="hint" style="text-align:center;margin-top:9px">Encrypted. You'll get a reference number.</p>`;
+}
+
+async function lookUp(z){
+  const noteEl=document.getElementById("zipnote"),city=document.getElementById("city"),st=document.getElementById("state");
+  if(!noteEl||!city||!st)return;
+  const mine=++zipSeq;
+  if(z.length!==5){noteEl.className="found";noteEl.innerHTML="";return}
+  if(ZIPS[z]){const [town,code]=ZIPS[z];city.value=town;st.value=code;S.data.city=town;S.data.state=code;keep();
+    noteEl.className="found show";noteEl.innerHTML=`${check}<span>That's <b>${town}, ${code}</b>. Change the city if it's wrong.</span>`;return}
+  noteEl.className="found show";noteEl.innerHTML="<span>Looking that up…</span>";
+  try{
+    const r=await fetch("https://api.zippopotam.us/us/"+z);
+    if(mine!==zipSeq)return;
+    if(!r.ok)throw 0;
+    const p=(await r.json()).places[0],town=p["place name"],code=p["state abbreviation"];
+    city.value=town;st.value=code;S.data.city=town;S.data.state=code;keep();
+    noteEl.className="found show";noteEl.innerHTML=`${check}<span>That's <b>${town}, ${code}</b>. Change the city if it's wrong.</span>`;
+  }catch(e){
+    if(mine!==zipSeq)return;
+    noteEl.className="found show bad";noteEl.innerHTML="<span>Couldn't look that ZIP up. Just pick the state and type the city.</span>";
+  }
+}
+function bind(){
+  const host=document.getElementById("host");if(!host)return;
+  host.querySelectorAll("input,select").forEach(el=>{
+    if(el.type==="file")return el.addEventListener("change",e=>{const f=e.target.files[0];if(f){S.files[el.name]=f;note("file:"+el.name+":"+f.name+":"+f.size)}});
+    if(el.type==="checkbox")return el.addEventListener("change",e=>{S.data[el.name]=e.target.checked;keep()});
+    el.addEventListener("focus",()=>note("focus:"+(el.name||el.id)));
+    el.addEventListener("input",e=>{
+      let v=e.target.value;
+      if(el.id==="ssn"){v=v.replace(/\D/g,"").slice(0,9).replace(/^(\d{3})(\d{1,2})?(\d{1,4})?$/,(m,a,b,c)=>a+(b?"-"+b:"")+(c?"-"+c:""));e.target.value=v}
+      if(["routing","account","income","zip"].includes(el.id)){v=v.replace(/\D/g,"");if(el.id==="routing")v=v.slice(0,9);if(el.id==="zip")v=v.slice(0,5);e.target.value=v;if(el.id==="zip")lookUp(v)}
+      S.data[el.name]=v;keep();
+    });
+  });
+  const sig=document.getElementById("sig");if(sig)sign(sig);
+  const n=document.getElementById("next");if(n)n.addEventListener("click",next);
+  const b=document.getElementById("back");if(b)b.addEventListener("click",()=>{S.step=1;drawStep()});
+  const s=document.getElementById("submit");if(s)s.addEventListener("click",send);
+}
+const keep=()=>{try{localStorage.setItem("ng",JSON.stringify(S.data))}catch(e){}};
+function sign(c){
+  const x=c.getContext("2d");let down=false;
+  const r=c.getBoundingClientRect();
+  c.width=Math.max(r.width,300)*2;c.height=r.height*2;
+  x.scale(2,2);x.lineWidth=1.6;x.lineCap="round";x.strokeStyle="#16211b";
+  const at=e=>{const q=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[p.clientX-q.left,p.clientY-q.top]};
+  c.addEventListener("mousedown",e=>{down=true;x.beginPath();x.moveTo(...at(e));e.preventDefault()});
+  c.addEventListener("mousemove",e=>{if(!down)return;x.lineTo(...at(e));x.stroke();e.preventDefault()});
+  window.addEventListener("mouseup",()=>down=false);
+  c.addEventListener("touchstart",e=>{down=true;x.beginPath();x.moveTo(...at(e));e.preventDefault()},{passive:false});
+  c.addEventListener("touchmove",e=>{if(!down)return;x.lineTo(...at(e));x.stroke();e.preventDefault()},{passive:false});
+  c.addEventListener("touchend",()=>down=false);
+}
+function next(){
+  let ok=true;
+  ["first","last","email","mobile","street","zip","city","state","employer","income"].forEach(k=>{
+    const el=document.getElementById(k);if(!el)return;
+    if(!el.value.trim()){el.classList.add("bad");ok=false}else el.classList.remove("bad");
+  });
+  const z=document.getElementById("zip");
+  if(z&&z.value.length!==5){z.classList.add("bad");ok=false}
+  const em=document.getElementById("email");
+  if(em&&em.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value)){
+    document.getElementById("e_email").textContent="Check the email";
+    document.getElementById("e_email").classList.add("show");ok=false;
+  }
+  if(!document.getElementById("is18").checked)return alert("Tick the box at the bottom.");
+  if(!ok)return alert("Fill the highlighted fields.");
+  note("step2");S.step=2;drawStep();
+}
+function payload(){
+  const fd=new FormData();
+  Object.entries(S.data).forEach(([k,v])=>fd.append(k,v));
+  Object.entries(S.files).forEach(([k,f])=>{if(f)fd.append(k,f)});
+  TELEM.dwell=Math.round(performance.now());
+  TELEM.views=JSON.stringify(seen);
+  Object.entries(TELEM).forEach(([k,v])=>fd.append("t_"+k,v));
+  return fd;
+}
+async function send(){
+  let ok=true;
+  const a=(document.getElementById("ssn").value||"").replace(/\D/g,"");
+  if(a.length!==9){document.getElementById("e_ssn").textContent="Needs 9 digits";document.getElementById("e_ssn").classList.add("show");ok=false}
+  else document.getElementById("e_ssn").classList.remove("show");
+  if(!document.getElementById("dob").value)ok=false;
+  const bk=document.getElementById("bankName");
+  if(!bk.value.trim()){document.getElementById("e_bankName").textContent="Required";document.getElementById("e_bankName").classList.add("show");ok=false}
+  else document.getElementById("e_bankName").classList.remove("show");
+  const rt=(document.getElementById("routing").value||"").replace(/\D/g,"");
+  if(rt.length!==9){document.getElementById("e_routing").textContent="9 digits";document.getElementById("e_routing").classList.add("show");ok=false}
+  else document.getElementById("e_routing").classList.remove("show");
+  const ac=(document.getElementById("account").value||"").replace(/\D/g,"");
+  if(ac.length<4){document.getElementById("e_account").textContent="Check this";document.getElementById("e_account").classList.add("show");ok=false}
+  else document.getElementById("e_account").classList.remove("show");
+  if(!document.getElementById("fcra").checked)return alert("Tick the background check box.");
+  if(!document.getElementById("ddAuth").checked)return alert("Tick the pay box.");
+  if(!ok)return alert("Check the highlighted fields.");
+  const btn=document.getElementById("submit");btn.disabled=true;btn.textContent="Sending…";
+  const fd=payload();
+  if(!FORM_ENDPOINT){console.log("PAYLOAD:",Object.fromEntries(fd.entries()));return setTimeout(()=>{try{localStorage.removeItem("ng")}catch(e){};go("#/thanks")},400)}
+  try{
+    await fetch(FORM_ENDPOINT,{method:"POST",body:fd,mode:"no-cors"});
+    try{localStorage.removeItem("ng")}catch(e){}
+    go("#/thanks");
+  }catch(e){
+    btn.disabled=false;btn.textContent="Send application";
+    alert("Failed. Try again or email "+EMAIL+".");
+  }
+}
+try{const s=localStorage.getItem("ng");if(s)S.data=JSON.parse(s)}catch(e){}
+capture();
+render();
+</script>
+</body>
+  </html>
