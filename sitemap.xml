@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.northgate-staffing.online/</loc></url>
-  <url><loc>https://www.northgate-staffing.online/#/jobs</loc></url>
-  <url><loc>https://www.northgate-staffing.online/#/apply</loc></url>
+  <url><loc>https://northgate-staffing.online/</loc></url>
+  <url><loc>https://northgate-staffing.online/jobs.html</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=ar-followup</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=medical-billing</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=credentialing</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=claims</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=pharmacy-benefit</loc></url>
+  <url><loc>https://northgate-staffing.online/job.html?r=patient-access</loc></url>
+  <url><loc>https://northgate-staffing.online/how.html</loc></url>
+  <url><loc>https://northgate-staffing.online/faq.html</loc></url>
+  <url><loc>https://northgate-staffing.online/contact.html</loc></url>
+  <url><loc>https://northgate-staffing.online/apply.html</loc></url>
 </urlset>
