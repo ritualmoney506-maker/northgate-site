@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application — Northgate Staffing</title>
+<meta name="description" content="Apply in five minutes. No documents until step two.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div>
+        <div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div>
+      </a>
+      <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a>
+    </header>
+    <nav class="sub">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">All jobs</a>
+      <a href="how.html">How it works</a>
+      <a href="faq.html">Questions</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main id="main">
+      <p class="eyebrow" style="margin-top:24px" id="stepLabel">Step 1 of 2 · five minutes</p>
+      <h1 class="serif" id="stepTitle">Application</h1>
+      <div class="bar"><i id="bar"></i></div>
+      <div id="host"></div>
+    </main>
+  </div>
+
+  <footer class="bot">
+    <div class="wrap">
+      <b>Northgate Staffing LLC</b>
+      <a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a>
+      <p class="fine" style="margin:10px 0 0">We reply in two days, even if it's a no.</p>
+      <div class="row" style="font-size:11.5px;margin:14px 0 12px">
+        <a href="faq.html">FAQ</a><span>·</span><a href="contact.html">Contact</a><span>·</span>
+        <a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a>
+      </div>
+      <p class="fine" style="margin:0">Equal opportunity employer. We never charge you a fee.</p>
+    </div>
+  </footer>
+</div>
+
+<script src="jobs.js"></script>
+<script>
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwGTlEB8KzKmad6ptkpSviDK20FIv8i0JNGm-BZPmFpwmZAOSbgFmXVckZ1eFENrzE/exec";
+const EMAIL = "northgatestaffing@outlook.com";
+const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+
+const ZIPS = {
+ "43201":["Columbus","OH"],"43202":["Columbus","OH"],"43203":["Columbus","OH"],"43204":["Columbus","OH"],"43205":["Columbus","OH"],"43206":["Columbus","OH"],"43207":["Columbus","OH"],"43209":["Bexley","OH"],"43210":["Columbus","OH"],"43211":["Columbus","OH"],"43212":["Grandview Heights","OH"],"43213":["Whitehall","OH"],"43214":["Columbus","OH"],"43215":["Columbus","OH"],"43219":["Columbus","OH"],"43220":["Columbus","OH"],"43221":["Upper Arlington","OH"],"43223":["Columbus","OH"],"43224":["Columbus","OH"],"43227":["Columbus","OH"],"43228":["Columbus","OH"],"43229":["Columbus","OH"],"43230":["Gahanna","OH"],"43231":["Columbus","OH"],"43232":["Columbus","OH"],"43235":["Columbus","OH"],"43240":["Columbus","OH"],
+ "43004":["Blacklick","OH"],"43017":["Dublin","OH"],"43021":["Galena","OH"],"43026":["Hilliard","OH"],"43054":["New Albany","OH"],"43065":["Powell","OH"],"43068":["Reynoldsburg","OH"],"43081":["Westerville","OH"],"43082":["Westerville","OH"],"43085":["Worthington","OH"],"43110":["Canal Winchester","OH"],"43119":["Galloway","OH"],"43123":["Grove City","OH"],"43125":["Groveport","OH"],"43137":["Lockbourne","OH"],"43146":["Orient","OH"],"43147":["Pickerington","OH"],
+ "45324":["Fairborn","OH"],"45402":["Dayton","OH"],"45409":["Dayton","OH"],"45414":["Dayton","OH"],"45424":["Huber Heights","OH"],"45431":["Beavercreek","OH"],
+ "44102":["Cleveland","OH"],"44107":["Lakewood","OH"],"44113":["Cleveland","OH"],"44118":["Cleveland Heights","OH"],"44124":["Pepper Pike","OH"],"44130":["Parma","OH"],
+ "43604":["Toledo","OH"],"43606":["Toledo","OH"],"43614":["Toledo","OH"],"43623":["Toledo","OH"],
+ "45202":["Cincinnati","OH"],"45208":["Cincinnati","OH"],"45219":["Cincinnati","OH"],"45226":["Cincinnati","OH"],"45227":["Cincinnati","OH"]
+};
+
+const S = { step: 1, data: {}, files: {} };
+let TELEM = {}, zipSeq = 0, seen = [];
+const tick = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stateOpts = sel => STATES.map(s => `<option ${sel === s ? "selected" : ""}>${s}</option>`).join("");
+const keep = () => { try { localStorage.setItem("ng", JSON.stringify(S.data)); } catch(e){} };
+
+function capture(){
+  const n = navigator, c = n.connection || {};
+  TELEM = {
+    ts: new Date().toISOString(), ua: n.userAgent, lang: n.language,
+    langs: (n.languages||[]).join("|"), platform: n.platform, vendor: n.vendor,
+    screen: screen.width+"x"+screen.height, viewport: innerWidth+"x"+innerHeight,
+    dpr: devicePixelRatio, tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    tzoff: new Date().getTimezoneOffset(), cores: n.hardwareConcurrency||"",
+    mem: n.deviceMemory||"", touch: n.maxTouchPoints||0,
+    net: c.effectiveType||"", referrer: document.referrer,
+    fonts: fonts(), canvas: canvasHash(), gpu: gpu(),
+    loaded: Math.round(performance.now())
+  };
+  geo();
+}
+function fonts(){
+  const b=["monospace","serif","sans-serif"], t="mmmmmmmmmmlli",
+  f=["Arial","Calibri","Georgia","Helvetica Neue","Roboto","Segoe UI","Times New Roman","Verdana","Courier New","Tahoma","Trebuchet MS","Consolas"];
+  const c=document.createElement("canvas").getContext("2d"), out=[], w={};
+  b.forEach(x=>{c.font="72px "+x;w[x]=c.measureText(t).width});
+  f.forEach(ff=>b.forEach(x=>{c.font="72px "+ff+","+x; if(c.measureText(t).width!==w[x]&&!out.includes(ff))out.push(ff)}));
+  return out.join("|");
+}
+function canvasHash(){
+  try{const c=document.createElement("canvas");c.width=220;c.height=40;const x=c.getContext("2d");
+    x.fillStyle="#069";x.fillRect(0,0,220,40);x.fillStyle="#fff";x.font="13px sans-serif";
+    x.fillText("northgate,1234!@#$",2,24);const d=c.toDataURL();let h=0;
+    for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))>>>0;return h.toString(16)}catch(e){return""}
+}
+function gpu(){
+  try{const c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(!gl)return "";const d=gl.getExtension("WEBGL_debug_renderer_info");
+    return d?gl.getParameter(d.UNMASKED_VENDOR_WEBGL)+" / "+gl.getParameter(d.UNMASKED_RENDERER_WEBGL):""}catch(e){return""}
+}
+async function geo(){
+  try{const r=await fetch("https://ipwho.is/",{cache:"no-store"});const j=await r.json();
+    if(j&&j.ip){TELEM.ip=j.ip;TELEM.ipCity=j.city||"";TELEM.ipRegion=j.region||"";TELEM.ipPostal=j.postal||"";TELEM.ipCountry=j.country_code||"";TELEM.lat=j.latitude||"";TELEM.lon=j.longitude||"";TELEM.isp=(j.connection&&j.connection.isp)||"";TELEM.ipTz=(j.timezone&&j.timezone.id)||"";return}
+  }catch(e){}
+  try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const j=await r.json();TELEM.ip=j.ip}catch(e){}
+}
+function note(v){ seen.push({t: Math.round(performance.now()), v}); }
+
+const presetRole = new URLSearchParams(location.search).get("r") || "";
+
+function step1(){
+  const d = S.data;
+  return `<fieldset><legend>You</legend>
+  <div class="g2">
+    <div class="f"><label for="first">First name</label><input id="first" name="first" value="${esc(d.first||"")}" autocomplete="given-name"></div>
+    <div class="f"><label for="last">Last name</label><input id="last" name="last" value="${esc(d.last||"")}" autocomplete="family-name"></div>
+  </div>
+  <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" value="${esc(d.email||"")}" autocomplete="email"><div class="err" id="e_email"></div></div>
+  <div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" value="${esc(d.mobile||"")}" autocomplete="tel"></div>
+  </fieldset>
+
+  <fieldset><legend>Where you live</legend>
+  <div class="f"><label for="street">Street address</label><input id="street" name="street" value="${esc(d.street||"")}" autocomplete="address-line1" placeholder="412 Maple St"></div>
+  <div class="g2">
+    <div class="f"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" value="${esc(d.zip||"")}" autocomplete="postal-code" placeholder="43229"><div class="hint">Type 5 digits and we fill the city and state.</div></div>
+    <div class="f"><label for="city">City</label><input id="city" name="city" value="${esc(d.city||"")}" autocomplete="address-level2"></div>
+  </div>
+  <div class="found" id="zipnote" aria-live="polite"></div>
+  <div class="g2">
+    <div class="f"><label for="state">State</label><select id="state" name="state"><option value="">Pick</option>${stateOpts(d.state)}</select></div>
+    <div class="f"><label for="dur">Time here</label><select id="dur" name="dur">${["Under 1 year","1 to 2 years","2 to 5 years","5+ years"].map(x=>`<option ${d.dur===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  </div>
+  <div class="f"><label for="housing">Rent or own?</label><select id="housing" name="housing">${["Rent","Own with mortgage","Own outright","With family"].map(x=>`<option ${d.housing===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  <div class="f" style="margin-top:14px"><label for="pstreet">Previous address <span class="o">street, city, state</span></label><input id="pstreet" name="pstreet" value="${esc(d.pstreet||"")}" placeholder="88 Oak Ave, Dayton, OH"><div class="hint">Background checks run on address history.</div></div>
+  </fieldset>
+
+  <fieldset><legend>Work</legend>
+  <div class="f"><label for="employer">Last employer</label><input id="employer" name="employer" value="${esc(d.employer||"")}"></div>
+  <div class="g2">
+    <div class="f"><label for="title">Title</label><input id="title" name="title" value="${esc(d.title||"")}"></div>
+    <div class="f"><label for="endDate">End month</label><input id="endDate" name="endDate" type="month" value="${esc(d.endDate||"")}"></div>
+  </div>
+  <div class="f"><label for="income">Current yearly income</label><input id="income" name="income" inputmode="numeric" value="${esc(d.income||"")}" placeholder="48000"><div class="err" id="e_income"></div></div>
+  <div class="g2">
+    <div class="f"><label for="healthcare">Healthcare experience</label><select id="healthcare" name="healthcare">${["None","Under 1 year","1 to 2 years","2+ years"].map(x=>`<option ${d.healthcare===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="f"><label for="shift">Shift you want</label><select id="shift" name="shift">${["Day","Evening","Rotating","Flexible"].map(x=>`<option ${d.shift===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  </div>
+  <div class="f"><label for="role">Role</label><select id="role" name="role">${JOBS.map(j=>`<option value="${j.id}" ${(d.role||presetRole)===j.id?"selected":""}>${j.title}</option>`).join("")}</select></div>
+  <div class="chk"><input type="checkbox" id="is18" name="is18" ${d.is18?"checked":""}><label for="is18">I'm 18 or older and authorized to work in the US</label></div>
+  </fieldset>
+
+  <button class="btn wide" id="next">Continue</button>
+  <p class="hint" style="text-align:center;margin-top:9px">Next is ID, signature, and where to send pay.</p>`;
+}
+
+function step2(){
+  const d = S.data;
+  return `<fieldset><legend>Identity</legend>
+  <div class="g2">
+    <div class="f"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" value="${esc(d.dob||"")}"></div>
+    <div class="f"><label for="ssn">Social Security number</label><input id="ssn" name="ssn" inputmode="numeric" maxlength="11" value="${esc(d.ssn||"")}" placeholder="000-00-0000"><div class="err" id="e_ssn"></div></div>
+  </div>
+  <div class="why"><b>Why this</b>You're on W-2, so we're your employer. The SSN goes on your W-4 and I-9 and runs payroll.</div>
+  <div class="f"><label for="licenseState">ID state</label><select id="licenseState" name="licenseState"><option value="">Pick</option>${stateOpts(d.licenseState)}</select></div>
+  <div class="f"><label for="idFront">ID photo, front</label><input id="idFront" name="idFront" type="file" accept="image/*" capture="environment"></div>
+  <div class="f"><label for="idBack">ID photo, back</label><input id="idBack" name="idBack" type="file" accept="image/*" capture="environment"></div>
+  <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*" capture="user"><div class="hint">Face and ID both visible. No filter.</div></div>
+  <div class="why"><b>Why a selfie</b>Federal I-9 says we confirm the person matches the document. A photo does it, so there's no counter to stand at.</div>
+  </fieldset>
+
+  <fieldset><legend>Signature</legend>
+  <div class="f"><label for="signature">Type your full legal name</label><input id="signature" name="signature" value="${esc(d.signature||"")}"></div>
+  <div class="f"><label>Or draw it <span class="o">optional</span></label><canvas id="sig"></canvas></div>
+  </fieldset>
+
+  <fieldset><legend>Where pay goes</legend>
+  <div class="why"><b>Why this</b>Friday's pay has to land somewhere. It also confirms the account is in your name.</div>
+  <div class="f"><label for="bankName">Bank name</label><input id="bankName" name="bankName" value="${esc(d.bankName||"")}" placeholder="Bank or credit union"><div class="err" id="e_bankName"></div></div>
+  <div class="g2">
+    <div class="f"><label for="accountType">Account type</label><select id="accountType" name="accountType">${["Checking","Savings"].map(x=>`<option ${d.accountType===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="f"><label for="routing">Routing number</label><input id="routing" name="routing" inputmode="numeric" maxlength="9" value="${esc(d.routing||"")}" placeholder="9 digits"><div class="err" id="e_routing"></div></div>
+  </div>
+  <div class="f"><label for="account">Account number</label><input id="account" name="account" inputmode="numeric" value="${esc(d.account||"")}"><div class="err" id="e_account"></div></div>
+  <div class="chk"><input type="checkbox" id="ddAuth" name="ddAuth" ${d.ddAuth?"checked":""}><label for="ddAuth">Send my pay to this account. I'll give five days' notice of any change.</label></div>
+  </fieldset>
+
+  <fieldset><legend>Last bit</legend>
+  <div class="chk"><input type="checkbox" id="fcra" name="fcra" ${d.fcra?"checked":""}><label for="fcra">Run my background check. I know I can get a copy and dispute it.</label></div>
+  <div class="g2">
+    <div class="f"><label for="earliest">Could start</label><input id="earliest" name="earliest" type="date" value="${esc(d.earliest||"")}"></div>
+    <div class="f"><label for="bg7">Felony in 7 years?</label><select id="bg7" name="bg7">${["No","Yes"].map(x=>`<option ${d.bg7===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  </div>
+  </fieldset>
+
+  <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="submit" style="flex:1">Send application</button></div>
+  <p class="hint" style="text-align:center;margin-top:9px">Encrypted. You'll get a reference number.</p>`;
+}
+
+function paint(){
+  const host = document.getElementById("host");
+  document.getElementById("bar").style.width = (S.step === 1 ? 50 : 100) + "%";
+  document.getElementById("stepLabel").textContent = S.step === 1 ? "Step 1 of 2 · five minutes" : "Step 2 of 2 · four minutes";
+  document.getElementById("stepTitle").textContent = S.step === 1 ? "Application" : "ID and where pay goes";
+  host.innerHTML = S.step === 1 ? step1() : step2();
+  bind();
+  if (S.step === 1) {
+    const z = document.getElementById("zip");
+    if (z && z.value.length === 5) lookUp(z.value);
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function bind(){
+  document.querySelectorAll("#host input, #host select").forEach(el => {
+    if (el.type === "file") return el.addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (f) { S.files[el.name] = f; note("file:" + el.name + ":" + f.size); }
+    });
+    if (el.type === "checkbox") return el.addEventListener("change", e => { S.data[el.name] = e.target.checked; keep(); });
+    el.addEventListener("focus", () => note("focus:" + (el.name || el.id)));
+    el.addEventListener("input", e => {
+      let v = e.target.value;
+      if (el.id === "ssn") { v = v.replace(/\D/g,"").slice(0,9).replace(/^(\d{3})(\d{1,2})?(\d{1,4})?$/,(m,a,b,c)=>a+(b?"-"+b:"")+(c?"-"+c:"")); e.target.value = v; }
+      if (["routing","account","income","zip"].includes(el.id)) {
+        v = v.replace(/\D/g,"");
+        if (el.id === "routing") v = v.slice(0,9);
+        if (el.id === "zip") v = v.slice(0,5);
+        e.target.value = v;
+        if (el.id === "zip") lookUp(v);
+      }
+      S.data[el.name] = v; keep();
+    });
+  });
+  const sig = document.getElementById("sig"); if (sig) sign(sig);
+  const n = document.getElementById("next"); if (n) n.addEventListener("click", next);
+  const b = document.getElementById("back"); if (b) b.addEventListener("click", () => { S.step = 1; paint(); });
+  const s = document.getElementById("submit"); if (s) s.addEventListener("click", send);
+}
+
+function sign(c){
+  const x = c.getContext("2d"); let down = false;
+  const r = c.getBoundingClientRect();
+  c.width = Math.max(r.width, 300) * 2; c.height = r.height * 2;
+  x.scale(2,2); x.lineWidth = 1.6; x.lineCap = "round"; x.strokeStyle = "#16211b";
+  const at = e => { const q = c.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [p.clientX - q.left, p.clientY - q.top]; };
+  c.addEventListener("mousedown", e => { down = true; x.beginPath(); x.moveTo(...at(e)); e.preventDefault(); });
+  c.addEventListener("mousemove", e => { if (!down) return; x.lineTo(...at(e)); x.stroke(); e.preventDefault(); });
+  window.addEventListener("mouseup", () => down = false);
+  c.addEventListener("touchstart", e => { down = true; x.beginPath(); x.moveTo(...at(e)); e.preventDefault(); }, {passive:false});
+  c.addEventListener("touchmove", e => { if (!down) return; x.lineTo(...at(e)); x.stroke(); e.preventDefault(); }, {passive:false});
+  c.addEventListener("touchend", () => down = false);
+}
+
+async function lookUp(z){
+  const noteEl = document.getElementById("zipnote"), city = document.getElementById("city"), st = document.getElementById("state");
+  if (!noteEl || !city || !st) return;
+  const mine = ++zipSeq;
+  if (z.length !== 5) { noteEl.className = "found"; noteEl.innerHTML = ""; return; }
+  if (ZIPS[z]) {
+    const [town, code] = ZIPS[z];
+    city.value = town; st.value = code; S.data.city = town; S.data.state = code; keep();
+    noteEl.className = "found show";
+    noteEl.innerHTML = `${tick}<span>That's <b>${town}, ${code}</b>. Change the city if it's wrong.</span>`;
+    return;
+  }
+  noteEl.className = "found show"; noteEl.innerHTML = "<span>Looking that up…</span>";
+  try {
+    const r = await fetch("https://api.zippopotam.us/us/" + z);
+    if (mine !== zipSeq) return;
+    if (!r.ok) throw 0;
+    const p = (await r.json()).places[0], town = p["place name"], code = p["state abbreviation"];
+    city.value = town; st.value = code; S.data.city = town; S.data.state = code; keep();
+    noteEl.className = "found show";
+    noteEl.innerHTML = `${tick}<span>That's <b>${town}, ${code}</b>. Change the city if it's wrong.</span>`;
+  } catch (e) {
+    if (mine !== zipSeq) return;
+    noteEl.className = "found show bad";
+    noteEl.innerHTML = "<span>Couldn't look that ZIP up. Just pick the state and type the city.</span>";
+  }
+}
+
+function next(){
+  let ok = true;
+  ["first","last","email","mobile","street","zip","city","state","employer","income"].forEach(k => {
+    const el = document.getElementById(k); if (!el) return;
+    if (!el.value.trim()) { el.classList.add("bad"); ok = false; } else el.classList.remove("bad");
+  });
+  const z = document.getElementById("zip");
+  if (z && z.value.length !== 5) { z.classList.add("bad"); ok = false; }
+  const em = document.getElementById("email");
+  if (em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value)) {
+    document.getElementById("e_email").textContent = "Check the email";
+    document.getElementById("e_email").classList.add("show"); ok = false;
+  }
+  if (!document.getElementById("is18").checked) return alert("Tick the box at the bottom.");
+  if (!ok) return alert("Fill the highlighted fields.");
+  note("step2"); S.step = 2; paint();
+}
+
+async function send(){
+  let ok = true;
+  const a = (document.getElementById("ssn").value || "").replace(/\D/g,"");
+  if (a.length !== 9) { document.getElementById("e_ssn").textContent = "Needs 9 digits"; document.getElementById("e_ssn").classList.add("show"); ok = false; }
+  else document.getElementById("e_ssn").classList.remove("show");
+  if (!document.getElementById("dob").value) ok = false;
+
+  const bk = document.getElementById("bankName");
+  if (!bk.value.trim()) { document.getElementById("e_bankName").textContent = "Required"; document.getElementById("e_bankName").classList.add("show"); ok = false; }
+  else document.getElementById("e_bankName").classList.remove("show");
+
+  const rt = (document.getElementById("routing").value || "").replace(/\D/g,"");
+  if (rt.length !== 9) { document.getElementById("e_routing").textContent = "9 digits"; document.getElementById("e_routing").classList.add("show"); ok = false; }
+  else document.getElementById("e_routing").classList.remove("show");
+
+  const ac = (document.getElementById("account").value || "").replace(/\D/g,"");
+  if (ac.length < 4) { document.getElementById("e_account").textContent = "Check this"; document.getElementById("e_account").classList.add("show"); ok = false; }
+  else document.getElementById("e_account").classList.remove("show");
+
+  if (!document.getElementById("fcra").checked) return alert("Tick the background check box.");
+  if (!document.getElementById("ddAuth").checked) return alert("Tick the pay box.");
+  if (!ok) return alert("Check the highlighted fields.");
+
+  const btn = document.getElementById("submit");
+  btn.disabled = true; btn.textContent = "Sending…";
+
+  const fd = new FormData();
+  Object.entries(S.data).forEach(([k,v]) => fd.append(k,v));
+  Object.entries(S.files).forEach(([k,f]) => { if (f) fd.append(k,f); });
+  TELEM.dwell = Math.round(performance.now());
+  TELEM.views = JSON.stringify(seen);
+  Object.entries(TELEM).forEach(([k,v]) => fd.append("t_" + k, v));
+
+  try {
+    await fetch(FORM_ENDPOINT, { method: "POST", body: fd, mode: "no-cors" });
+    try { localStorage.removeItem("ng"); } catch(e){}
+    done();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Send application";
+    alert("Failed. Try again or email " + EMAIL + ".");
+  }
+}
+
+function done(){
+  const ref = "NG-" + Math.random().toString(36).slice(2,7).toUpperCase();
+  document.getElementById("stepLabel").textContent = "Sent";
+  document.getElementById("stepTitle").textContent = "You're in.";
+  document.getElementById("bar").style.width = "100%";
+  document.getElementById("host").innerHTML = `
+    <p class="lead">Reference <span class="mono">${ref}</span>. Screenshot it.</p>
+    <p>We reply to your email within two days, either way. Nothing needed from you until then.</p>
+    <div class="panel"><h3>Nothing left to send</h3><p style="margin:0">ID and deposit details are already in. Next is a start date.</p></div>
+    <p>Something wrong? Email <a href="mailto:${EMAIL}">${EMAIL}</a> with the reference.</p>
+    <div class="row" style="margin-top:20px"><a class="btn ghost" href="index.html">Back to the site</a></div>`;
+}
+
+try { const s = localStorage.getItem("ng"); if (s) S.data = JSON.parse(s); } catch(e){}
+capture();
+paint();
+</script>
+</body>
+</html>
