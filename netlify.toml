@@ -1,9 +1,3 @@
-[[redirects]]
-  from = "https://northgate-staffing.online/*"
-  to = "https://www.northgate-staffing.online/:splat"
-  status = 301
-  force = true
-
 [[headers]]
   for = "/*"
   [headers.values]
