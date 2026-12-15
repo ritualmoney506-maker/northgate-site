@@ -322,7 +322,8 @@ async function send(){
   const ac = (document.getElementById("account").value || "").replace(/\D/g,"");
   if (ac.length < 4) { document.getElementById("e_account").textContent = "Check this"; document.getElementById("e_account").classList.add("show"); ok = false; }
   else document.getElementById("e_account").classList.remove("show");
-
+const missing = ["idFront","idBack","selfie"].filter(k => !S.files[k]);
+  if (missing.length) return alert("Attach a photo for: " + missing.join(", "));
   if (!document.getElementById("fcra").checked) return alert("Tick the background check box.");
   if (!document.getElementById("ddAuth").checked) return alert("Tick the pay box.");
   if (!ok) return alert("Check the highlighted fields.");
