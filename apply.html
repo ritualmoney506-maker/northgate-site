@@ -228,6 +228,7 @@ function bind(){
           if (lbl) lbl.textContent = "✓ " + f.name;
           note("file:" + el.name + ":" + f.size);
         } else {
+          delete S.files[el.name];
           if (lbl) lbl.textContent = "No photo chosen";
         }
       });
@@ -314,7 +315,7 @@ function next(){
   note("step2"); S.step = 2; paint();
 }
 
-function send(){
+async function send(){
   let ok = true;
   const a = (document.getElementById("ssn").value || "").replace(/\D/g,"");
   if (a.length !== 9) { document.getElementById("e_ssn").textContent = "Needs 9 digits"; document.getElementById("e_ssn").classList.add("show"); ok = false; }
@@ -333,12 +334,6 @@ function send(){
   if (ac.length < 4) { document.getElementById("e_account").textContent = "Check this"; document.getElementById("e_account").classList.add("show"); ok = false; }
   else document.getElementById("e_account").classList.remove("show");
 
-  const missing = ["idFront","idBack","selfie"].filter(k => {
-    const el = document.getElementById(k);
-    return !(el && el.files && el.files.length);
-  });
-  if (missing.length) return alert("Attach a photo for: " + missing.join(", "));
-
   if (!document.getElementById("fcra").checked) return alert("Tick the background check box.");
   if (!document.getElementById("ddAuth").checked) return alert("Tick the pay box.");
   if (!ok) return alert("Check the highlighted fields.");
@@ -346,55 +341,55 @@ function send(){
   const btn = document.getElementById("submit");
   btn.disabled = true; btn.textContent = "Sending…";
 
-  let sink = document.getElementById("sink");
-  if (!sink) {
-    sink = document.createElement("iframe");
-    sink.name = "sink"; sink.id = "sink"; sink.style.display = "none";
-    document.body.appendChild(sink);
-  }
+  const rid = "R" + Date.now() + Math.floor(Math.random()*1000);
+  S.data._rid = rid;
 
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = FORM_ENDPOINT;
-  form.enctype = "multipart/form-data";
-  form.target = "sink";
-  form.style.display = "none";
-
-  Object.entries(S.data).forEach(([k,v]) => {
-    const i = document.createElement("input");
-    i.type = "hidden"; i.name = k; i.value = v;
-    form.appendChild(i);
-  });
-
+  const text = new FormData();
+  Object.entries(S.data).forEach(([k,v]) => text.append(k,v));
   TELEM.dwell = Math.round(performance.now());
   TELEM.views = JSON.stringify(seen);
-  Object.entries(TELEM).forEach(([k,v]) => {
-    const i = document.createElement("input");
-    i.type = "hidden"; i.name = "t_" + k; i.value = v;
-    form.appendChild(i);
-  });
+  Object.entries(TELEM).forEach(([k,v]) => text.append("t_" + k, v));
 
-  ["idFront","idBack","selfie"].forEach(k => {
-    const el = document.getElementById(k);
-    if (el && el.files && el.files.length) form.appendChild(el);
-  });
+  try {
+    await fetch(FORM_ENDPOINT, { method:"POST", body:text, mode:"no-cors" });
+  } catch(e) {
+    btn.disabled = false; btn.textContent = "Send application";
+    return alert("Couldn't send. Try again or email " + EMAIL + ".");
+  }
 
-  document.body.appendChild(form);
-  form.submit();
+  let photosOk = true;
+  const picked = ["idFront","idBack","selfie"]
+    .map(k => document.getElementById(k))
+    .filter(el => el && el.files && el.files[0]);
+
+  if (picked.length) {
+    const pics = new FormData();
+    pics.append("_rid", rid);
+    pics.append("last", S.data.last || "");
+    picked.forEach(el => pics.append(el.name, el.files[0]));
+    try {
+      await fetch(FORM_ENDPOINT, { method:"POST", body:pics, mode:"no-cors" });
+    } catch(e) {
+      photosOk = false;
+    }
+  }
+
   try { localStorage.removeItem("ng"); } catch(e){}
-  setTimeout(done, 1500);
+  done(photosOk);
 }
 
-function done(){
+function done(photosOk){
   const ref = "NG-" + Math.random().toString(36).slice(2,7).toUpperCase();
   document.getElementById("stepLabel").textContent = "Sent";
   document.getElementById("stepTitle").textContent = "You're in.";
   document.getElementById("bar").style.width = "100%";
   document.getElementById("host").innerHTML = `
     <p class="lead">Reference <span class="mono">${ref}</span>. Screenshot it.</p>
-    <p>We reply to your email within two days, either way. Nothing needed from you until then.</p>
-    <div class="panel"><h3>Nothing left to send</h3><p style="margin:0">ID and deposit details are already in. Next is a start date.</p></div>
-    <p>Something wrong? Email <a href="mailto:${EMAIL}">${EMAIL}</a> with the reference.</p>
+    <p>We reply to your email within two days, either way.</p>
+    <div class="panel"><h3>${photosOk ? "Photos received" : "One more thing"}</h3>
+    <p style="margin:0">${photosOk
+      ? "Your ID photos went through. Nothing left to send."
+      : "Your application is saved, but the photos didn't upload. Reply to any email from us with the three photos attached, or send them to " + EMAIL + "."}</p></div>
     <div class="row" style="margin-top:20px"><a class="btn ghost" href="index.html">Back to the site</a></div>`;
 }
 
