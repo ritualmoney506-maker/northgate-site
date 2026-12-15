@@ -169,9 +169,9 @@ function step2(){
   </div>
   <div class="why"><b>Why this</b>You're on W-2, so we're your employer. The SSN goes on your W-4 and I-9 and runs payroll.</div>
   <div class="f"><label for="licenseState">ID state</label><select id="licenseState" name="licenseState"><option value="">Pick</option>${stateOpts(d.licenseState)}</select></div>
-  <div class="f"><label for="idFront">ID photo, front</label><input id="idFront" name="idFront" type="file" accept="image/*" capture="environment"></div>
-  <div class="f"><label for="idBack">ID photo, back</label><input id="idBack" name="idBack" type="file" accept="image/*" capture="environment"></div>
-  <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*" capture="user"><div class="hint">Face and ID both visible. No filter.</div></div>
+ <div class="f"><label for="idFront">ID photo, front</label><input id="idFront" name="idFront" type="file" accept="image/*" onchange="document.getElementById('p_idFront').textContent=this.files[0]?'✓ '+this.files[0].name:'No photo chosen'"><div class="hint" id="p_idFront">No photo chosen</div></div>
+  <div class="f"><label for="idBack">ID photo, back</label><input id="idBack" name="idBack" type="file" accept="image/*" onchange="document.getElementById('p_idBack').textContent=this.files[0]?'✓ '+this.files[0].name:'No photo chosen'"><div class="hint" id="p_idBack">No photo chosen</div></div>
+  <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*" onchange="document.getElementById('p_selfie').textContent=this.files[0]?'✓ '+this.files[0].name:'No photo chosen'"><div class="hint" id="p_selfie">No photo chosen</div></div>
   <div class="why"><b>Why a selfie</b>Federal I-9 says we confirm the person matches the document. A photo does it, so there's no counter to stand at.</div>
   </fieldset>
 
