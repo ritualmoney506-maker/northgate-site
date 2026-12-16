@@ -94,5 +94,68 @@
     <p style="margin-top:20px"><a href="jobs.html">← All roles</a></p>`;
 })();
 </script>
-</body>
+<!-- JobPosting structured data -->
+<script>
+(function () {
+  var POSTED = "2026-12-16";
+  var VALID  = "2027-06-30T23:59:59-05:00";
+  var TYPES  = { "Full-time": "FULL_TIME", "Part-time": "PART_TIME", "Contract": "CONTRACTOR" };
+
+  var id = new URLSearchParams(location.search).get("r");
+  var j = (typeof JOBS !== "undefined" ? JOBS : []).find(function (x) { return x.id === id; });
+  if (!j) return;
+
+  var url = location.origin + location.pathname + "?r=" + j.id;
+
+  var canon = document.createElement("link");
+  canon.rel = "canonical";
+  canon.href = url;
+  document.head.appendChild(canon);
+
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", j.title + " — " + j.wage + "/hr, remote " + j.type.toLowerCase() + ". " + j.blurb);
+
+  var salary = parseFloat(String(j.wage).replace(/[^0-9.]/g, "")) || 0;
+
+  var desc = "<p>" + j.blurb + "</p>"
+    + "<h3>What you'd be doing</h3><ul>" + j.duties.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>"
+    + "<h3>Requirements</h3><ul>" + j.reqs.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>"
+    + "<h3>Systems</h3><p>" + j.sys + "</p>"
+    + "<h3>Benefits</h3><ul><li>Paid every Friday, direct deposit</li><li>Laptop shipped or a stipend</li><li>Paid training week one</li><li>A named recruiter</li></ul>"
+    + "<p>Apply online, about five minutes. No documents until step two.</p>";
+
+  var data = {
+    "@context": "https://schema.org/",
+    "@type": "JobPosting",
+    "title": j.title,
+    "description": desc,
+    "url": url,
+    "datePosted": POSTED,
+    "validThrough": VALID,
+    "employmentType": TYPES[j.type] || "FULL_TIME",
+    "directApply": true,
+    "identifier": { "@type": "PropertyValue", "name": "Northgate Staffing LLC", "value": j.id },
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "Northgate Staffing LLC",
+      "sameAs": "https://northgate-staffing.online",
+      "logo": "https://northgate-staffing.online/og.png"
+    },
+    "jobLocationType": "TELECOMMUTE",
+    "applicantLocationRequirements": { "@type": "Country", "name": "United States" },
+    "jobBenefits": "Paid weekly by direct deposit. Laptop shipped or stipend. Paid training week one.",
+    "industry": "Healthcare staffing",
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "USD",
+      "value": { "@type": "QuantitativeValue", "value": salary, "unitText": "HOUR" }
+    }
+  };
+
+  var s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+})();
+</script></body>
 </html>
