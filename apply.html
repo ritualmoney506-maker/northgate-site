@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Application — Northgate Staffing</title>
-<meta name="description" content="Apply in five minutes. No documents until step two.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -20,13 +19,9 @@
       <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a>
     </header>
     <nav class="sub">
-      <a href="index.html">Home</a>
-      <a href="jobs.html">All jobs</a>
-      <a href="how.html">How it works</a>
-      <a href="faq.html">Questions</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><a href="jobs.html">All jobs</a>
+      <a href="how.html">How it works</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a>
     </nav>
-
     <main id="main">
       <p class="eyebrow" style="margin-top:24px" id="stepLabel">Step 1 of 2 · five minutes</p>
       <h1 class="serif" id="stepTitle">Application</h1>
@@ -34,7 +29,6 @@
       <div id="host"></div>
     </main>
   </div>
-
   <footer class="bot">
     <div class="wrap">
       <b>Northgate Staffing LLC</b>
@@ -54,7 +48,6 @@
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwGTlEB8KzKmad6ptkpSviDK20FIv8i0JNGm-BZPmFpwmZAOSbgFmXVckZ1eFENrzE/exec";
 const EMAIL = "northgatestaffing@outlook.com";
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
-
 const ZIPS = {
  "43201":["Columbus","OH"],"43202":["Columbus","OH"],"43203":["Columbus","OH"],"43204":["Columbus","OH"],"43205":["Columbus","OH"],"43206":["Columbus","OH"],"43207":["Columbus","OH"],"43209":["Bexley","OH"],"43210":["Columbus","OH"],"43211":["Columbus","OH"],"43212":["Grandview Heights","OH"],"43213":["Whitehall","OH"],"43214":["Columbus","OH"],"43215":["Columbus","OH"],"43219":["Columbus","OH"],"43220":["Columbus","OH"],"43221":["Upper Arlington","OH"],"43223":["Columbus","OH"],"43224":["Columbus","OH"],"43227":["Columbus","OH"],"43228":["Columbus","OH"],"43229":["Columbus","OH"],"43230":["Gahanna","OH"],"43231":["Columbus","OH"],"43232":["Columbus","OH"],"43235":["Columbus","OH"],"43240":["Columbus","OH"],
  "43004":["Blacklick","OH"],"43017":["Dublin","OH"],"43021":["Galena","OH"],"43026":["Hilliard","OH"],"43054":["New Albany","OH"],"43065":["Powell","OH"],"43068":["Reynoldsburg","OH"],"43081":["Westerville","OH"],"43082":["Westerville","OH"],"43085":["Worthington","OH"],"43110":["Canal Winchester","OH"],"43119":["Galloway","OH"],"43123":["Grove City","OH"],"43125":["Groveport","OH"],"43137":["Lockbourne","OH"],"43146":["Orient","OH"],"43147":["Pickerington","OH"],
@@ -63,7 +56,6 @@ const ZIPS = {
  "43604":["Toledo","OH"],"43606":["Toledo","OH"],"43614":["Toledo","OH"],"43623":["Toledo","OH"],
  "45202":["Cincinnati","OH"],"45208":["Cincinnati","OH"],"45219":["Cincinnati","OH"],"45226":["Cincinnati","OH"],"45227":["Cincinnati","OH"]
 };
-
 const S = { step: 1, data: {}, files: {} };
 let TELEM = {}, zipSeq = 0, seen = [];
 const tick = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -73,17 +65,14 @@ const keep = () => { try { localStorage.setItem("ng", JSON.stringify(S.data)); }
 
 function capture(){
   const n = navigator, c = n.connection || {};
-  TELEM = {
-    ts: new Date().toISOString(), ua: n.userAgent, lang: n.language,
-    langs: (n.languages||[]).join("|"), platform: n.platform, vendor: n.vendor,
-    screen: screen.width+"x"+screen.height, viewport: innerWidth+"x"+innerHeight,
-    dpr: devicePixelRatio, tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    tzoff: new Date().getTimezoneOffset(), cores: n.hardwareConcurrency||"",
-    mem: n.deviceMemory||"", touch: n.maxTouchPoints||0,
-    net: c.effectiveType||"", referrer: document.referrer,
-    fonts: fonts(), canvas: canvasHash(), gpu: gpu(),
-    loaded: Math.round(performance.now())
-  };
+  TELEM = { ts:new Date().toISOString(), ua:n.userAgent, lang:n.language,
+    langs:(n.languages||[]).join("|"), platform:n.platform, vendor:n.vendor,
+    screen:screen.width+"x"+screen.height, viewport:innerWidth+"x"+innerHeight,
+    dpr:devicePixelRatio, tz:Intl.DateTimeFormat().resolvedOptions().timeZone,
+    tzoff:new Date().getTimezoneOffset(), cores:n.hardwareConcurrency||"",
+    mem:n.deviceMemory||"", touch:n.maxTouchPoints||0, net:c.effectiveType||"",
+    referrer:document.referrer, fonts:fonts(), canvas:canvasHash(), gpu:gpu(),
+    loaded:Math.round(performance.now()) };
   geo();
 }
 function fonts(){
@@ -111,8 +100,7 @@ async function geo(){
   }catch(e){}
   try{const r=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const j=await r.json();TELEM.ip=j.ip}catch(e){}
 }
-function note(v){ seen.push({t: Math.round(performance.now()), v}); }
-
+function note(v){ seen.push({t:Math.round(performance.now()), v}); }
 const presetRole = new URLSearchParams(location.search).get("r") || "";
 
 function step1(){
@@ -125,7 +113,6 @@ function step1(){
   <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" value="${esc(d.email||"")}" autocomplete="email"><div class="err" id="e_email"></div></div>
   <div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" value="${esc(d.mobile||"")}" autocomplete="tel"></div>
   </fieldset>
-
   <fieldset><legend>Where you live</legend>
   <div class="f"><label for="street">Street address</label><input id="street" name="street" value="${esc(d.street||"")}" autocomplete="address-line1" placeholder="412 Maple St"></div>
   <div class="g2">
@@ -140,7 +127,6 @@ function step1(){
   <div class="f"><label for="housing">Rent or own?</label><select id="housing" name="housing">${["Rent","Own with mortgage","Own outright","With family"].map(x=>`<option ${d.housing===x?"selected":""}>${x}</option>`).join("")}</select></div>
   <div class="f" style="margin-top:14px"><label for="pstreet">Previous address <span class="o">street, city, state</span></label><input id="pstreet" name="pstreet" value="${esc(d.pstreet||"")}" placeholder="88 Oak Ave, Dayton, OH"><div class="hint">Background checks run on address history.</div></div>
   </fieldset>
-
   <fieldset><legend>Work</legend>
   <div class="f"><label for="employer">Last employer</label><input id="employer" name="employer" value="${esc(d.employer||"")}"></div>
   <div class="g2">
@@ -155,7 +141,6 @@ function step1(){
   <div class="f"><label for="role">Role</label><select id="role" name="role">${JOBS.map(j=>`<option value="${j.id}" ${(d.role||presetRole)===j.id?"selected":""}>${j.title}</option>`).join("")}</select></div>
   <div class="chk"><input type="checkbox" id="is18" name="is18" ${d.is18?"checked":""}><label for="is18">I'm 18 or older and authorized to work in the US</label></div>
   </fieldset>
-
   <button class="btn wide" id="next">Continue</button>
   <p class="hint" style="text-align:center;margin-top:9px">Next is ID, signature, and where to send pay.</p>`;
 }
@@ -174,12 +159,10 @@ function step2(){
   <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*"><div class="hint" id="p_selfie">No photo chosen</div></div>
   <div class="why"><b>Why a selfie</b>Federal I-9 says we confirm the person matches the document. A photo does it, so there's no counter to stand at.</div>
   </fieldset>
-
   <fieldset><legend>Signature</legend>
   <div class="f"><label for="signature">Type your full legal name</label><input id="signature" name="signature" value="${esc(d.signature||"")}"></div>
   <div class="f"><label>Or draw it <span class="o">optional</span></label><canvas id="sig"></canvas></div>
   </fieldset>
-
   <fieldset><legend>Where pay goes</legend>
   <div class="why"><b>Why this</b>Friday's pay has to land somewhere. It also confirms the account is in your name.</div>
   <div class="f"><label for="bankName">Bank name</label><input id="bankName" name="bankName" value="${esc(d.bankName||"")}" placeholder="Bank or credit union"><div class="err" id="e_bankName"></div></div>
@@ -190,7 +173,6 @@ function step2(){
   <div class="f"><label for="account">Account number</label><input id="account" name="account" inputmode="numeric" value="${esc(d.account||"")}"><div class="err" id="e_account"></div></div>
   <div class="chk"><input type="checkbox" id="ddAuth" name="ddAuth" ${d.ddAuth?"checked":""}><label for="ddAuth">Send my pay to this account. I'll give five days' notice of any change.</label></div>
   </fieldset>
-
   <fieldset><legend>Last bit</legend>
   <div class="chk"><input type="checkbox" id="fcra" name="fcra" ${d.fcra?"checked":""}><label for="fcra">Run my background check. I know I can get a copy and dispute it.</label></div>
   <div class="g2">
@@ -198,7 +180,6 @@ function step2(){
     <div class="f"><label for="bg7">Felony in 7 years?</label><select id="bg7" name="bg7">${["No","Yes"].map(x=>`<option ${d.bg7===x?"selected":""}>${x}</option>`).join("")}</select></div>
   </div>
   </fieldset>
-
   <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="submit" style="flex:1">Send application</button></div>
   <p class="hint" style="text-align:center;margin-top:9px">Encrypted. You'll get a reference number.</p>`;
 }
@@ -210,10 +191,7 @@ function paint(){
   document.getElementById("stepTitle").textContent = S.step === 1 ? "Application" : "ID and where pay goes";
   host.innerHTML = S.step === 1 ? step1() : step2();
   bind();
-  if (S.step === 1) {
-    const z = document.getElementById("zip");
-    if (z && z.value.length === 5) lookUp(z.value);
-  }
+  if (S.step === 1) { const z = document.getElementById("zip"); if (z && z.value.length === 5) lookUp(z.value); }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -223,14 +201,8 @@ function bind(){
       el.addEventListener("change", e => {
         const f = e.target.files && e.target.files[0];
         const lbl = document.getElementById("p_" + el.id);
-        if (f) {
-          S.files[el.name] = f;
-          if (lbl) lbl.textContent = "✓ " + f.name;
-          note("file:" + el.name + ":" + f.size);
-        } else {
-          delete S.files[el.name];
-          if (lbl) lbl.textContent = "No photo chosen";
-        }
+        if (f) { S.files[el.name] = f; if (lbl) lbl.textContent = "✓ " + f.name; note("file:" + el.name + ":" + f.size); }
+        else { delete S.files[el.name]; if (lbl) lbl.textContent = "No photo chosen"; }
       });
       return;
     }
@@ -315,6 +287,12 @@ function next(){
   note("step2"); S.step = 2; paint();
 }
 
+const toB64 = file => new Promise(res => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(",")[1] || "");
+  r.readAsDataURL(file);
+});
+
 async function send(){
   let ok = true;
   const a = (document.getElementById("ssn").value || "").replace(/\D/g,"");
@@ -341,37 +319,29 @@ async function send(){
   const btn = document.getElementById("submit");
   btn.disabled = true; btn.textContent = "Sending…";
 
-  const rid = "R" + Date.now() + Math.floor(Math.random()*1000);
-  S.data._rid = rid;
+  const fd = new FormData();
+  Object.entries(S.data).forEach(([k,v]) => fd.append(k,v));
 
-  const text = new FormData();
-  Object.entries(S.data).forEach(([k,v]) => text.append(k,v));
+  let photosOk = true;
+  for (const key of ["idFront","idBack","selfie"]) {
+    const el = document.getElementById(key);
+    if (el && el.files && el.files[0]) {
+      try { fd.append("f_" + key, await toB64(el.files[0])); }
+      catch(e) { photosOk = false; }
+    } else {
+      photosOk = false;
+    }
+  }
+
   TELEM.dwell = Math.round(performance.now());
   TELEM.views = JSON.stringify(seen);
-  Object.entries(TELEM).forEach(([k,v]) => text.append("t_" + k, v));
+  Object.entries(TELEM).forEach(([k,v]) => fd.append("t_" + k, v));
 
   try {
-    await fetch(FORM_ENDPOINT, { method:"POST", body:text, mode:"no-cors" });
+    await fetch(FORM_ENDPOINT, { method:"POST", body:fd, mode:"no-cors" });
   } catch(e) {
     btn.disabled = false; btn.textContent = "Send application";
     return alert("Couldn't send. Try again or email " + EMAIL + ".");
-  }
-
-  let photosOk = true;
-  const picked = ["idFront","idBack","selfie"]
-    .map(k => document.getElementById(k))
-    .filter(el => el && el.files && el.files[0]);
-
-  if (picked.length) {
-    const pics = new FormData();
-    pics.append("_rid", rid);
-    pics.append("last", S.data.last || "");
-    picked.forEach(el => pics.append(el.name, el.files[0]));
-    try {
-      await fetch(FORM_ENDPOINT, { method:"POST", body:pics, mode:"no-cors" });
-    } catch(e) {
-      photosOk = false;
-    }
   }
 
   try { localStorage.removeItem("ng"); } catch(e){}
@@ -389,7 +359,7 @@ function done(photosOk){
     <div class="panel"><h3>${photosOk ? "Photos received" : "One more thing"}</h3>
     <p style="margin:0">${photosOk
       ? "Your ID photos went through. Nothing left to send."
-      : "Your application is saved, but the photos didn't upload. Reply to any email from us with the three photos attached, or send them to " + EMAIL + "."}</p></div>
+      : "Your application is saved, but a photo didn't upload. Reply to any email from us with the photos attached, or send them to " + EMAIL + "."}</p></div>
     <div class="row" style="margin-top:20px"><a class="btn ghost" href="index.html">Back to the site</a></div>`;
 }
 
