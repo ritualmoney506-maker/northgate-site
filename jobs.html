@@ -73,5 +73,20 @@
     </a>
   `).join("");
 </script>
-</body>
+<script>
+(function () {
+  if (typeof JOBS === "undefined") return;
+  var data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": JOBS.map(function (j, i) {
+      return { "@type": "ListItem", "position": i + 1, "url": location.origin + "/job.html?r=" + j.id };
+    })
+  };
+  var s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+})();
+</script></body>
 </html>
