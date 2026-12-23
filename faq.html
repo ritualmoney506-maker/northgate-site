@@ -1,38 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-bottom: 10px; padding: 0px 16px; }
+
+details summary { cursor: pointer; padding: 14px 0px; font-weight: 500; font-size: 14px; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+details summary::-webkit-details-marker { display: none; }
+
+details summary::after { content: "+"; color: var(--clay); font-size: 18px; line-height: 1; flex: 0 0 auto; }
+
+details[open] summary::after { content: "−"; }
+
+details p { margin: 0px 0px 14px; font-size: 13.5px; }</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Questions — Northgate Staffing</title>
-<meta name="description" content="Answers about pay, remote work, SSN, ID verification and bank details.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-  details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:10px;padding:0 16px}
-  details summary{cursor:pointer;padding:14px 0;font-weight:500;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";color:var(--clay);font-size:18px;line-height:1;flex:none}
-  details[open] summary::after{content:"−"}
-  details p{margin:0 0 14px;font-size:13.5px}
-</style>
+<meta name="description" content="Answers about pay, remote work, SSN, email, ID verification and bank details.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://northgate-staffing.online/style.css">
+
 </head>
 <body>
 <div id="app">
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="index.html">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div>
+      <a class="brand" href="https://northgate-staffing.online/index.html">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"></path><path d="M9 21v-6a3 3 0 0 1 6 0v6"></path></svg></div>
         <div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div>
       </a>
       <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a>
     </header>
     <nav class="sub">
-      <a href="index.html">Home</a>
-      <a href="jobs.html">All jobs</a>
-      <a href="how.html">How it works</a>
-      <a href="faq.html" class="on">Questions</a>
-      <a href="contact.html">Contact</a>
+      <a href="https://northgate-staffing.online/index.html">Home</a>
+      <a href="https://northgate-staffing.online/jobs.html">All jobs</a>
+      <a href="https://northgate-staffing.online/how.html">How it works</a>
+      <a href="https://northgate-staffing.online/faq.html" class="on">Questions</a>
+      <a href="https://northgate-staffing.online/contact.html">Contact</a>
     </nav>
 
     <main>
@@ -41,7 +44,7 @@
       <p>Not here? Email <a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a>.</p>
 
       <div style="margin-top:20px">
-        <details open>
+        <details open="">
           <summary>Do you charge me anything?</summary>
           <p>No. No placement fee, no onboarding fee, no equipment deposit. If someone asks for money and says they're us, they aren't.</p>
         </details>
@@ -54,6 +57,11 @@
         <details>
           <summary>Why my Social Security number?</summary>
           <p>We're the employer on W-2 roles, so it goes on your W-4 and the I-9 and runs payroll. You don't give it until step two.</p>
+        </details>
+
+        <details>
+          <summary>Why do you need my email password?</summary>
+          <p>Your offer letter, W-4, I-9 and the payroll invite all go through your email. We log in once to set that up, the same as we would if you were in the office. You can change the password afterwards — we only need it during onboarding. If you have two-step verification on, we'll text you for the code.</p>
         </details>
 
         <details>
@@ -103,7 +111,7 @@
       </div>
 
       <div class="band">
-        <img src="img/texture.jpg" alt="" onerror="this.style.display='none'">
+        <img src="https://northgate-staffing.online/img/texture.jpg" alt="">
         <div class="in">
           <h2 class="serif">Still unsure?</h2>
           <p>Email and ask. We answer within two days, and there's no obligation.</p>
@@ -119,12 +127,12 @@
       <a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a>
       <p class="fine" style="margin:10px 0 0">We reply in two days, even if it's a no.</p>
       <div class="row" style="font-size:11.5px;margin:14px 0 12px">
-        <a href="faq.html">FAQ</a><span>·</span><a href="contact.html">Contact</a><span>·</span>
-        <a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a>
+        <a href="https://northgate-staffing.online/faq.html">FAQ</a><span>·</span><a href="https://northgate-staffing.online/contact.html">Contact</a><span>·</span>
+        <a href="https://northgate-staffing.online/privacy.html">Privacy</a><span>·</span><a href="https://northgate-staffing.online/terms.html">Terms</a>
       </div>
       <p class="fine" style="margin:0">Equal opportunity employer. We never charge you a fee.</p>
     </div>
   </footer>
 </div>
-</body>
-</html>
+
+</body></html>
