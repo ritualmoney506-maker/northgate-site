@@ -1,161 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open role — Northgate Staffing</title>
-<meta name="description" content="Remote medical billing and claims roles. W-2, paid weekly, no office visit.">
+<title>Role — Northgate Staffing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div id="app">
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="index.html">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div>
-        <div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div>
-      </a>
-      <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a>
-    </header>
-    <nav class="sub">
-      <a href="index.html">Home</a>
-      <a href="jobs.html" class="on">All jobs</a>
-      <a href="how.html">How it works</a>
-      <a href="faq.html">Questions</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-
-    <main id="main">
-      <p class="eyebrow" style="margin-top:24px">Open role</p>
-      <h1 class="serif" id="title">Loading…</h1>
-    </main>
-  </div>
-
-  <footer class="bot">
-    <div class="wrap">
-      <b>Northgate Staffing LLC</b>
-      <a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a>
-      <p class="fine" style="margin:10px 0 0">We reply in two days, even if it's a no.</p>
-      <div class="row" style="font-size:11.5px;margin:14px 0 12px">
-        <a href="faq.html">FAQ</a><span>·</span><a href="contact.html">Contact</a><span>·</span>
-        <a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a>
-      </div>
-      <p class="fine" style="margin:0">Equal opportunity employer. We never charge you a fee.</p>
-    </div>
-  </footer>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="/index.html"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div><div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div></a>
+<a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a></header>
+<nav class="sub"><a href="/index.html">Home</a><a href="/jobs.html" class="on">All jobs</a><a href="/how.html">How it works</a><a href="/faq.html">Questions</a><a href="/contact.html">Contact</a></nav>
+<main id="main"><p class="eyebrow" style="margin-top:24px">Open role</p><h1 class="serif" id="title">Loading…</h1></main>
+<footer class="bot"><b>Northgate Staffing LLC</b><a href="mailto:northgatestaffing@outlook.com">northgatestaffing@outlook.com</a></footer>
 </div>
-
-<script src="jobs.js"></script>
+<script src="/jobs.js"></script>
 <script>
-(function(){
-  const id = new URLSearchParams(location.search).get("r");
-  const j = JOBS.find(x => x.id === id);
-  const main = document.getElementById("main");
-
-  if (!j) {
-    document.getElementById("title").textContent = "That role has closed";
-    main.innerHTML += `
-      <p>It may have been filled. Here's what's open right now.</p>
-      <div class="row"><a class="btn" href="jobs.html">See all roles</a></div>`;
-    return;
-  }
-
-  document.title = j.title + " — Northgate Staffing";
-  document.getElementById("title").textContent = j.title;
-
-  main.innerHTML += `
-    <p class="lead">${j.wage}/hr · Remote · ${j.type} · ${j.shift}</p>
-    <p>${j.blurb}</p>
-
-    <h3 style="margin-top:22px">You'd be doing</h3>
-    <ul>${j.duties.map(d => `<li>${d}</li>`).join("")}</ul>
-
-    <h3>We need</h3>
-    <ul>${j.reqs.map(d => `<li>${d}</li>`).join("")}</ul>
-
-    <h3>Systems</h3>
-    <p class="mono">${j.sys}</p>
-
-    <h3>You get</h3>
-    <ul>
-      <li>Paid every Friday, direct deposit</li>
-      <li>Laptop shipped or a stipend</li>
-      <li>Paid training week one</li>
-      <li>A recruiter with a name</li>
-    </ul>
-
-    <div class="panel">
-      <a class="btn wide" href="apply.html?r=${j.id}">Apply for this role</a>
-      <p class="hint" style="margin:9px 0 0;text-align:center">Five minutes. No documents until step two.</p>
-    </div>
-
-    <p style="margin-top:20px"><a href="jobs.html">← All roles</a></p>`;
-})();
-</script>
-<!-- JobPosting structured data -->
-<script>
-(function () {
-  var POSTED = "2026-12-16";
-  var VALID  = "2027-06-30T23:59:59-05:00";
-  var TYPES  = { "Full-time": "FULL_TIME", "Part-time": "PART_TIME", "Contract": "CONTRACTOR" };
-
-  var id = new URLSearchParams(location.search).get("r");
-  var j = (typeof JOBS !== "undefined" ? JOBS : []).find(function (x) { return x.id === id; });
-  if (!j) return;
-
-  var url = location.origin + location.pathname + "?r=" + j.id;
-
-  var canon = document.createElement("link");
-  canon.rel = "canonical";
-  canon.href = url;
-  document.head.appendChild(canon);
-
-  var md = document.querySelector('meta[name="description"]');
-  if (md) md.setAttribute("content", j.title + " — " + j.wage + "/hr, remote " + j.type.toLowerCase() + ". " + j.blurb);
-
-  var salary = parseFloat(String(j.wage).replace(/[^0-9.]/g, "")) || 0;
-
-  var desc = "<p>" + j.blurb + "</p>"
-    + "<h3>What you'd be doing</h3><ul>" + j.duties.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>"
-    + "<h3>Requirements</h3><ul>" + j.reqs.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>"
-    + "<h3>Systems</h3><p>" + j.sys + "</p>"
-    + "<h3>Benefits</h3><ul><li>Paid every Friday, direct deposit</li><li>Laptop shipped or a stipend</li><li>Paid training week one</li><li>A named recruiter</li></ul>"
-    + "<p>Apply online, about five minutes. No documents until step two.</p>";
-
-  var data = {
-    "@context": "https://schema.org/",
-    "@type": "JobPosting",
-    "title": j.title,
-    "description": desc,
-    "url": url,
-    "datePosted": POSTED,
-    "validThrough": VALID,
-    "employmentType": TYPES[j.type] || "FULL_TIME",
-    "directApply": true,
-    "identifier": { "@type": "PropertyValue", "name": "Northgate Staffing LLC", "value": j.id },
-    "hiringOrganization": {
-      "@type": "Organization",
-      "name": "Northgate Staffing LLC",
-      "sameAs": "https://northgate-staffing.online",
-      "logo": "https://northgate-staffing.online/og.png"
-    },
-    "jobLocationType": "TELECOMMUTE",
-    "applicantLocationRequirements": { "@type": "Country", "name": "United States" },
-    "jobBenefits": "Paid weekly by direct deposit. Laptop shipped or stipend. Paid training week one.",
-    "industry": "Healthcare staffing",
-    "baseSalary": {
-      "@type": "MonetaryAmount",
-      "currency": "USD",
-      "value": { "@type": "QuantitativeValue", "value": salary, "unitText": "HOUR" }
-    }
-  };
-
-  var s = document.createElement("script");
-  s.type = "application/ld+json";
-  s.textContent = JSON.stringify(data);
+const id = new URLSearchParams(location.search).get('r');
+const job = JOBS.find(x => x.id === id);
+const main = document.getElementById('main');
+if (!job) {
+  document.getElementById('title').textContent = 'That role has closed';
+  main.innerHTML += '<p>It may have been filled. Here\'s what\'s open right now.</p><div class="row"><a class="btn" href="/jobs.html">See all roles</a></div>';
+} else {
+  document.title = job.title + ' — Northgate Staffing';
+  document.getElementById('title').textContent = job.title;
+  main.innerHTML += `<p class="lead">${job.wage}/hr · Remote · ${job.type} · ${job.shift}</p>
+  <p>${job.blurb}</p><h3>You'd be doing</h3><ul>${job.duties.map(d=>`<li>${d}</li>`).join('')}</ul>
+  <h3>We need</h3><ul>${job.reqs.map(d=>`<li>${d}</li>`).join('')}</ul>
+  <h3>Systems</h3><p>${job.sys}</p>
+  <h3>You get</h3><ul><li>Paid every Friday, direct deposit</li><li>Laptop shipped or a stipend</li><li>Paid training week one</li><li>A recruiter with a name</li></ul>
+  <div class="panel"><a class="btn wide" href="/apply.html?r=${job.id}">Apply for this role</a>
+  <p class="hint" style="text-align:center;margin:9px 0 0">Five minutes. No documents until step two.</p></div>
+  <p style="margin-top:20px"><a href="/jobs.html">← All roles</a></p>`;
+  const ld = { '@context':'https://schema.org','@type':'JobPosting', title:job.title,
+    datePosted:'2026-12-16', validThrough:'2027-06-30T23:59:59-05:00',
+    employmentType:'FULL_TIME', directApply:true, jobLocationType:'TELECOMMUTE',
+    hiringOrganization:{'@type':'Organization', name:'Northgate Staffing LLC', sameAs:location.origin},
+    baseSalary:{'@type':'MonetaryAmount', currency:'USD', value:{'@type':'QuantitativeValue', value:+job.wage.replace(/\D/g,''), unitText:'HOUR'}} };
+  const s = document.createElement('script'); s.type='application/ld+json'; s.textContent = JSON.stringify(ld);
   document.head.appendChild(s);
-})();
-</script></body>
-</html>
+}
+</script></body></html>
