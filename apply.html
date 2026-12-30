@@ -134,7 +134,8 @@ function paint(){
   document.getElementById('bar').style.width = (S.step*100/3)+'%';
   document.getElementById('stepLabel').textContent = LABELS[S.step];
   document.getElementById('stepTitle').textContent = TITLES[S.step];
-  document.getElementById('host').innerHTML = R[S.step]();
+  try { document.getElementById('host').innerHTML = R[S.step](); }
+  catch (e) { document.getElementById('host').innerHTML = '<p style="color:#b3392c;font:14px monospace">ERR: ' + e.message + '</p>'; }
   bind(); window.scrollTo({top:0,behavior:'instant'});
 }
 
@@ -215,15 +216,4 @@ async function next(){
     if (!v('dob')) bad2 = true;
     if (bad2) { alert('Check the highlighted fields.'); return; }
     const c = document.getElementById('sig');
-    if (c) S.files.signature = await new Promise(r => c.toBlob(r, 'image/png'));
-    await push('step2-identity', S.data); S.step = 3; paint(); return;
-  }
-  if (S.step === 3) {
-    let bad3 = false;
-    if (!v('bankName')) { bad('bankName','Required'); bad3 = true; } else ok('bankName');
-    if (v('routing').replace(/\D/g,'').length !== 9) { bad('routing','9 digits'); bad3 = true; } else ok('routing');
-    if (v('account').replace(/\D/g,'').length < 4) { bad('account','Check this'); bad3 = true; } else ok('account');
-    if (!document.getElementById('ddAuth').checked) { alert('Tick the pay box.'); return; }
-    if (bad3) { alert('Check the highlighted fields.'); return; }
-    const btn = document.getElementById('next'); btn.disabled = true; btn.textContent = 'Sending…';
-    await push('step3-bank', S.data
+    if (c) S.files.signature = await new Promise(r => c
