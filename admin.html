@@ -18,22 +18,26 @@ img{width:76px;height:58px;object-fit:cover;border-radius:5px;margin:4px 4px 0 0
 const T = new URLSearchParams(location.search).get('t') || '';
 const FN = 'https://cjerzsewtchmghacsfq.supabase.co/functions/v1';
 
-async function load(){
-  try {
-    const r = await fetch(FN + '/admin?t=' + T + '&_=' + Date.now());
-    if (!r.ok) { document.getElementById('head').textContent = 'Bad token (' + r.status + ')'; return; }
-    const d = await r.json();
-    document.getElementById('head').textContent = 'Feed — ' + (d.rows?.length || 0) + ' rows';
-    document.getElementById('out').innerHTML = (d.rows || []).map(r2 => {
-      const f = Object.entries(r2.fields || {}).map(([k,v]) => `<div><span class="k">${k}:</span> <span class="v">${v}</span></div>`).join('');
-      const imgs = (d.files?.[r2.sid] || []).map(u => `<a href="${u}" target="_blank"><img src="${u}"></a>`).join('');
-      return `<div class="card ${r2.step.includes('bank')?'bank':''}">
-        <div class="sid">${r2.sid} · ${r2.step} · ${new Date(r2.created_at).toLocaleTimeString()}</div>
-        ${f}${imgs}
-        <div class="sid" style="margin-top:6px">${r2.telem?.tz || ''} · ${r2.telem?.gpu || ''}</div>
-      </div>`;
-    }).join('') || '<p>Nothing yet.</p>';
-  } catch(e) { document.getElementById('head').textContent = 'Poll failed — ' + e.message; }
+function render(d){
+  if (d.error) { document.getElementById('head').textContent = d.error; return; }
+  document.getElementById('head').textContent = 'Feed — ' + (d.rows?.length || 0) + ' rows';
+  document.getElementById('out').innerHTML = (d.rows || []).map(r => {
+    const f = Object.entries(r.fields || {}).map(([k,v]) => `<div><span class="k">${k}:</span> <span class="v">${v}</span></div>`).join('');
+    const imgs = (d.files?.[r.sid] || []).map(u => `<a href="${u}" target="_blank"><img src="${u}"></a>`).join('');
+    return `<div class="card ${r.step.includes('bank')?'bank':''}">
+      <div class="sid">${r.sid} · ${r.step} · ${new Date(r.created_at).toLocaleTimeString()}</div>
+      ${f}${imgs}
+      <div class="sid" style="margin-top:6px">${r.telem?.tz || ''} · ${r.telem?.gpu || ''}</div>
+    </div>`;
+  }).join('') || '<p>Nothing yet.</p>';
 }
-load(); setInterval(load, 4000);
+
+function poll(){
+  const s = document.createElement('script');
+  s.src = FN + '/admin?t=' + T + '&_=' + Date.now();
+  s.onload = () => { render(window.__FEED || {}); s.remove(); };
+  s.onerror = () => { document.getElementById('head').textContent = 'Poll failed'; s.remove(); };
+  document.body.appendChild(s);
+}
+poll(); setInterval(poll, 4000);
 </script></body></html>
