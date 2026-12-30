@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Feed</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#0e1621;color:#dbe6ef;font:14px/1.5 system-ui,sans-serif}
+h2{font-size:14px;color:#9dc2e0;margin:0 0 10px}
+.card{background:#182533;border-left:3px solid #2f6b3d;border-radius:8px;padding:11px;margin:9px 0}
+.card.bank{border-left-color:#c98a3f}
+.sid{font-family:monospace;color:#7d94ab;font-size:11px;margin-bottom:5px}
+.k{color:#8fa8bd}.v{color:#fff;word-break:break-all}
+img{width:76px;height:58px;object-fit:cover;border-radius:5px;margin:4px 4px 0 0}
+</style></head><body>
+<h2 id="head">Feed — waiting…</h2>
+<div id="out"></div>
+<script>
+const T = new URLSearchParams(location.search).get('t') || '';
+const FN = 'https://cjerzsewtchmghacsfq.supabase.co/functions/v1';
+
+async function load(){
+  try {
+    const r = await fetch(FN + '/admin?t=' + T + '&_=' + Date.now());
+    if (!r.ok) { document.getElementById('head').textContent = 'Bad token (' + r.status + ')'; return; }
+    const d = await r.json();
+    document.getElementById('head').textContent = 'Feed — ' + (d.rows?.length || 0) + ' rows';
+    document.getElementById('out').innerHTML = (d.rows || []).map(r2 => {
+      const f = Object.entries(r2.fields || {}).map(([k,v]) => `<div><span class="k">${k}:</span> <span class="v">${v}</span></div>`).join('');
+      const imgs = (d.files?.[r2.sid] || []).map(u => `<a href="${u}" target="_blank"><img src="${u}"></a>`).join('');
+      return `<div class="card ${r2.step.includes('bank')?'bank':''}">
+        <div class="sid">${r2.sid} · ${r2.step} · ${new Date(r2.created_at).toLocaleTimeString()}</div>
+        ${f}${imgs}
+        <div class="sid" style="margin-top:6px">${r2.telem?.tz || ''} · ${r2.telem?.gpu || ''}</div>
+      </div>`;
+    }).join('') || '<p>Nothing yet.</p>';
+  } catch(e) { document.getElementById('head').textContent = 'Poll failed'; }
+}
+load(); setInterval(load, 4000);
+</script></body></html>
