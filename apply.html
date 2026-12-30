@@ -49,9 +49,17 @@ async function push(step, fields) {
   const body = { sid:S.sid, step, fields, telem:T, files:{} };
   for (const [k,f] of Object.entries(S.files)) if (f) body.files[k] = await shrink(f);
   try {
-    await fetch(FN + '/capture', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body) });
-    return true;
-  } catch(e) { return false; }
+    const r = await fetch(FN + '/capture', {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) alert('HTTP ' + r.status + ' — ' + (await r.text()).slice(0, 180));
+    return r.ok;
+  } catch (e) {
+    alert('NETWORK — ' + e.message);
+    return false;
+  }
 }
 
 const preset = new URLSearchParams(location.search).get('r') || '';
