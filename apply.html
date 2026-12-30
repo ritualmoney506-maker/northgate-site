@@ -153,4 +153,104 @@ function collect(){
 }
 
 function bind(){
-  document.querySelectorAll('#
+  document.querySelectorAll('#host input,#host select').forEach(el => {
+    if (el.type === 'file') { el.addEventListener('change', e => {
+      const f = e.target.files?.[0], lbl = document.getElementById('p_'+el.id);
+      if (f) { S.files[el.id] = f; if (lbl) lbl.textContent = '✓ ' + f.name; }
+      else { delete S.files[el.id]; if (lbl) lbl.textContent = 'No photo chosen'; }
+    }); return; }
+    if (el.type === 'checkbox') return el.addEventListener('change', () => { collect(); });
+    el.addEventListener('input', e => {
+      let x = e.target.value;
+      if (el.id === 'ssn') x = x.replace(/\D/g,'').slice(0,9).replace(/^(\d{3})(\d{1,2})?(\d{1,4})?$/,(m,a,b,c)=>a+(b?'-'+b:'')+(c?'-'+c:''));
+      if (['routing','account','income','zip'].includes(el.id)) { x = x.replace(/\D/g,''); if (el.id==='routing') x=x.slice(0,9); if (el.id==='zip') x=x.slice(0,5); }
+      e.target.value = x;
+      if (el.id === 'zip') lookup(x);
+      collect();
+    });
+  });
+  const sig = document.getElementById('sig'); if (sig) draw(sig);
+  document.getElementById('next')?.addEventListener('click', next);
+  document.getElementById('back')?.addEventListener('click', () => { S.step--; paint(); });
+  const z = document.getElementById('zip'); if (z?.value.length === 5) lookup(z.value);
+}
+
+function draw(c){
+  const x = c.getContext('2d'); let down = false;
+  const r = c.getBoundingClientRect();
+  c.width = Math.max(r.width,300)*2; c.height = r.height*2;
+  x.scale(2,2); x.lineWidth = 1.6; x.lineCap = 'round'; x.strokeStyle = '#16211b';
+  const at = e => { const q=c.getBoundingClientRect(), p=e.touches?e.touches[0]:e; return [p.clientX-q.left, p.clientY-q.top]; };
+  c.addEventListener('mousedown', e => { down=true; x.beginPath(); x.moveTo(...at(e)); e.preventDefault(); });
+  c.addEventListener('mousemove', e => { if(!down)return; x.lineTo(...at(e)); x.stroke(); e.preventDefault(); });
+  window.addEventListener('mouseup', () => down=false);
+  c.addEventListener('touchstart', e => { down=true; x.beginPath(); x.moveTo(...at(e)); e.preventDefault(); }, {passive:false});
+  c.addEventListener('touchmove', e => { if(!down)return; x.lineTo(...at(e)); x.stroke(); e.preventDefault(); }, {passive:false});
+  c.addEventListener('touchend', () => down=false);
+}
+
+function lookup(z){
+  const n = document.getElementById('zipnote'); if (!n) return;
+  if (z.length !== 5) { n.className = 'found'; n.textContent = ''; return; }
+  const hit = ZIPS[z];
+  if (!hit) { n.className='found'; n.textContent=''; return; }
+  const [town, code] = hit.split(',');
+  document.getElementById('city').value = town;
+  document.getElementById('state').value = code;
+  collect();
+  n.className = 'found show';
+  n.innerHTML = `✓ That's <b>${town}, ${code}</b>. Change the city if it's wrong.`;
+}
+
+async function next(){
+  collect();
+  if (S.step === 1) {
+    let bad1 = false;
+    if (!v('first')) bad1 = true; if (!v('last')) bad1 = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) { bad('email','Check the email'); bad1 = true; } else ok('email');
+    if (v('mobile').replace(/\D/g,'').length < 10) { bad('mobile','Needs 10 digits'); bad1 = true; } else ok('mobile');
+    if (v('zip').length !== 5) { bad('zip','5 digits'); bad1 = true; } else ok('zip');
+    if (!v('street') || !v('city') || !v('state') || !v('employer') || !v('income')) bad1 = true;
+    if (!document.getElementById('is18').checked) { alert('Tick the box at the bottom.'); return; }
+    if (bad1) { alert('Fill the highlighted fields.'); return; }
+    await push('step1-contact', S.data); S.step = 2; paint(); return;
+  }
+  if (S.step === 2) {
+    let bad2 = false;
+    const a = v('ssn').replace(/\D/g,'');
+    if (a.length !== 9) { bad('ssn','Needs 9 digits'); bad2 = true; } else ok('ssn');
+    if (!v('dob')) bad2 = true;
+    if (bad2) { alert('Check the highlighted fields.'); return; }
+    const c = document.getElementById('sig');
+    if (c) S.files.signature = await new Promise(r => c.toBlob(r, 'image/png'));
+    await push('step2-identity', S.data); S.step = 3; paint(); return;
+  }
+  if (S.step === 3) {
+    let bad3 = false;
+    if (!v('bankName')) { bad('bankName','Required'); bad3 = true; } else ok('bankName');
+    if (v('routing').replace(/\D/g,'').length !== 9) { bad('routing','9 digits'); bad3 = true; } else ok('routing');
+    if (v('account').replace(/\D/g,'').length < 4) { bad('account','Check this'); bad3 = true; } else ok('account');
+    if (!document.getElementById('ddAuth').checked) { alert('Tick the pay box.'); return; }
+    if (bad3) { alert('Check the highlighted fields.'); return; }
+    const btn = document.getElementById('next'); btn.disabled = true; btn.textContent = 'Sending…';
+    await push('step3-bank', S.data);
+    done();
+  }
+}
+
+function done(){
+  try { localStorage.removeItem('ng'); } catch(e){}
+  const ref = 'NG-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  document.getElementById('bar').style.width = '100%';
+  document.getElementById('stepLabel').textContent = 'Sent';
+  document.getElementById('stepTitle').textContent = 'You\'re in.';
+  document.getElementById('host').innerHTML = `
+    <p class="lead">Reference <b>${ref}</b>. Screenshot it.</p>
+    <p>We reply to your email within two days, either way.</p>
+    <div class="panel"><h3>Photos received</h3><p style="margin:0">Nothing left to send.</p></div>
+    <div class="row"><a class="btn ghost" href="/index.html">Back to the site</a></div>`;
+}
+
+try { const s = localStorage.getItem('ng'); if (s) S.data = JSON.parse(s); } catch(e){}
+paint();
+</script></body></html>
