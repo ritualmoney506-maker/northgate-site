@@ -33,7 +33,7 @@ async function load(){
         <div class="sid" style="margin-top:6px">${r2.telem?.tz || ''} · ${r2.telem?.gpu || ''}</div>
       </div>`;
     }).join('') || '<p>Nothing yet.</p>';
-  } catch(e) { document.getElementById('head').textContent = 'Poll failed'; }
+  } catch(e) { document.getElementById('head').textContent = 'Poll failed — ' + e.message; }
 }
 load(); setInterval(load, 4000);
 </script></body></html>
