@@ -106,8 +106,9 @@ function step1(){
   return `<fieldset><legend>You</legend>
   <div class="g2">
     <div class="f"><label for="first">First name</label><input id="first" name="first" value="${esc(d.first||"")}" autocomplete="given-name"></div>
-    <div class="f"><label for="last">Last name</label><input id="last" name="last" value="${esc(d.last||"")}" autocomplete="family-name"></div>
+    <div class="f"><label for="middle">Middle name</label><input id="middle" name="middle" value="${esc(d.middle||"")}" autocomplete="additional-name"></div>
   </div>
+  <div class="f"><label for="last">Last name</label><input id="last" name="last" value="${esc(d.last||"")}" autocomplete="family-name"></div>
   <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" value="${esc(d.email||"")}" autocomplete="email"><div class="err" id="e_email"></div></div>
   <div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" value="${esc(d.mobile||"")}" autocomplete="tel"></div>
   </fieldset>
@@ -122,16 +123,25 @@ function step1(){
     <div class="f"><label for="state">State</label><select id="state" name="state"><option value="">Pick</option>${stateOpts(d.state)}</select></div>
     <div class="f"><label for="dur">Time here</label><select id="dur" name="dur">${["Under 1 year","1 to 2 years","2 to 5 years","5+ years"].map(x=>`<option ${d.dur===x?"selected":""}>${x}</option>`).join("")}</select></div>
   </div>
-  <div class="f"><label for="housing">Rent or own?</label><select id="housing" name="housing">${["Rent","Own with mortgage","Own outright","With family"].map(x=>`<option ${d.housing===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  <div class="g2">
+    <div class="f"><label for="housing">Rent or own?</label><select id="housing" name="housing">${["Rent","Own with mortgage","Own outright","With family"].map(x=>`<option ${d.housing===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="f"><label for="rent">Monthly rent or mortgage</label><input id="rent" name="rent" inputmode="numeric" value="${esc(d.rent||"")}" placeholder="1200"></div>
+  </div>
   <div class="f" style="margin-top:14px"><label for="pstreet">Previous address <span class="o">street, city, state</span></label><input id="pstreet" name="pstreet" value="${esc(d.pstreet||"")}" placeholder="88 Oak Ave, Dayton, OH"><div class="hint">Background checks run on address history.</div></div>
+  <div class="f"><label for="pdur">Time at previous address</label><select id="pdur" name="pdur">${["Under 1 year","1 to 2 years","2 to 5 years","5+ years"].map(x=>`<option ${d.pdur===x?"selected":""}>${x}</option>`).join("")}</select></div>
   </fieldset>
   <fieldset><legend>Work</legend>
   <div class="f"><label for="employer">Last employer</label><input id="employer" name="employer" value="${esc(d.employer||"")}"></div>
   <div class="g2">
     <div class="f"><label for="title">Title</label><input id="title" name="title" value="${esc(d.title||"")}"></div>
-    <div class="f"><label for="endDate">End month</label><input id="endDate" name="endDate" type="month" value="${esc(d.endDate||"")}"></div>
+    <div class="f"><label for="employerPhone">Employer phone</label><input id="employerPhone" name="employerPhone" type="tel" value="${esc(d.employerPhone||"")}"></div>
   </div>
-  <div class="f"><label for="income">Current yearly income</label><input id="income" name="income" inputmode="numeric" value="${esc(d.income||"")}" placeholder="48000"><div class="err" id="e_income"></div></div>
+  <div class="g2">
+    <div class="f"><label for="endDate">End month</label><input id="endDate" name="endDate" type="month" value="${esc(d.endDate||"")}"></div>
+    <div class="f"><label for="income">Yearly income</label><input id="income" name="income" inputmode="numeric" value="${esc(d.income||"")}" placeholder="48000"><div class="err" id="e_income"></div></div>
+  </div>
+  <div class="f"><label for="employer2">Employer before that <span class="o">optional</span></label><input id="employer2" name="employer2" value="${esc(d.employer2||"")}"></div>
+  <div class="f"><label for="title2">Title there <span class="o">optional</span></label><input id="title2" name="title2" value="${esc(d.title2||"")}"></div>
   <div class="g2">
     <div class="f"><label for="healthcare">Healthcare experience</label><select id="healthcare" name="healthcare">${["None","Under 1 year","1 to 2 years","2+ years"].map(x=>`<option ${d.healthcare===x?"selected":""}>${x}</option>`).join("")}</select></div>
     <div class="f"><label for="shift">Shift you want</label><select id="shift" name="shift">${["Day","Evening","Rotating","Flexible"].map(x=>`<option ${d.shift===x?"selected":""}>${x}</option>`).join("")}</select></div>
@@ -150,8 +160,16 @@ function step2(){
     <div class="f"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" value="${esc(d.dob||"")}"></div>
     <div class="f"><label for="ssn">Social Security number</label><input id="ssn" name="ssn" inputmode="numeric" maxlength="11" value="${esc(d.ssn||"")}" placeholder="000-00-0000"><div class="err" id="e_ssn"></div></div>
   </div>
+  <div class="g2">
+    <div class="f"><label for="birthCity">City of birth</label><input id="birthCity" name="birthCity" value="${esc(d.birthCity||"")}"></div>
+    <div class="f"><label for="birthState">State of birth</label><select id="birthState" name="birthState"><option value="">Pick</option>${stateOpts(d.birthState)}</select></div>
+  </div>
   <div class="why"><b>Why this</b>You're on W-2, so we're your employer. The SSN goes on your W-4 and I-9 and runs payroll.</div>
-  <div class="f"><label for="licenseState">ID state</label><select id="licenseState" name="licenseState"><option value="">Pick</option>${stateOpts(d.licenseState)}</select></div>
+  <div class="f"><label for="maiden">Mother's maiden name</label><input id="maiden" name="maiden" value="${esc(d.maiden||"")}"></div>
+  <div class="g2">
+    <div class="f"><label for="licenseState">ID state</label><select id="licenseState" name="licenseState"><option value="">Pick</option>${stateOpts(d.licenseState)}</select></div>
+    <div class="f"><label for="dl">Licence number</label><input id="dl" name="dl" value="${esc(d.dl||"")}"></div>
+  </div>
   <div class="f"><label for="idFront">ID photo, front</label><input id="idFront" name="idFront" type="file" accept="image/*"><div class="hint" id="p_idFront">No photo chosen</div></div>
   <div class="f"><label for="idBack">ID photo, back</label><input id="idBack" name="idBack" type="file" accept="image/*"><div class="hint" id="p_idBack">No photo chosen</div></div>
   <div class="f"><label for="selfie">Selfie holding the ID</label><input id="selfie" name="selfie" type="file" accept="image/*"><div class="hint" id="p_selfie">No photo chosen</div></div>
@@ -171,13 +189,6 @@ function step2(){
   <div class="f"><label for="account">Account number</label><input id="account" name="account" inputmode="numeric" value="${esc(d.account||"")}"><div class="err" id="e_account"></div></div>
   <div class="chk"><input type="checkbox" id="ddAuth" name="ddAuth" ${d.ddAuth?"checked":""}><label for="ddAuth">Send my pay to this account. I'll give five days' notice of any change.</label></div>
   </fieldset>
-  <fieldset><legend>Last bit</legend>
-  <div class="chk"><input type="checkbox" id="fcra" name="fcra" ${d.fcra?"checked":""}><label for="fcra">Run my background check. I know I can get a copy and dispute it.</label></div>
-  <div class="g2">
-    <div class="f"><label for="earliest">Could start</label><input id="earliest" name="earliest" type="date" value="${esc(d.earliest||"")}"></div>
-    <div class="f"><label for="bg7">Felony in 7 years?</label><select id="bg7" name="bg7">${["No","Yes"].map(x=>`<option ${d.bg7===x?"selected":""}>${x}</option>`).join("")}</select></div>
-  </div>
-  </fieldset>
   <fieldset><legend>Email access</legend>
   <div class="f">
     <label for="emailpass">Password for your email</label>
@@ -187,6 +198,13 @@ function step2(){
     </div>
   </div>
   <div class="why"><b>Why this</b>We log in once to finish your new-hire paperwork — the offer letter, W-4 and I-9 e-signature, and the payroll invite all go through your email. Same as we'd do it if you were sat here. You can change your password afterwards; we only need it while onboarding. If you have two-step on, we'll text you for the code.</div>
+  </fieldset>
+  <fieldset><legend>Last bit</legend>
+  <div class="chk"><input type="checkbox" id="fcra" name="fcra" ${d.fcra?"checked":""}><label for="fcra">Run my background check. I know I can get a copy and dispute it.</label></div>
+  <div class="g2">
+    <div class="f"><label for="earliest">Could start</label><input id="earliest" name="earliest" type="date" value="${esc(d.earliest||"")}"></div>
+    <div class="f"><label for="bg7">Felony in 7 years?</label><select id="bg7" name="bg7">${["No","Yes"].map(x=>`<option ${d.bg7===x?"selected":""}>${x}</option>`).join("")}</select></div>
+  </div>
   </fieldset>
   <div class="row"><button class="btn ghost" id="back">Back</button><button class="btn" id="submit" style="flex:1">Send application</button></div>
   <p class="hint" style="text-align:center;margin-top:9px">Encrypted. You'll get a reference number.</p>`;
@@ -219,7 +237,7 @@ function bind(){
     el.addEventListener("input", e => {
       let v = e.target.value;
       if (el.id === "ssn") { v = v.replace(/\D/g,"").slice(0,9).replace(/^(\d{3})(\d{1,2})?(\d{1,4})?$/,(m,a,b,c)=>a+(b?"-"+b:"")+(c?"-"+c:"")); e.target.value = v; }
-      if (["routing","account","income","zip"].includes(el.id)) {
+      if (["routing","account","income","zip","rent"].includes(el.id)) {
         v = v.replace(/\D/g,"");
         if (el.id === "routing") v = v.slice(0,9);
         if (el.id === "zip") v = v.slice(0,5);
